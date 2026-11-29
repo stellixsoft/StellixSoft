@@ -1,4 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
+import { pingIndexNow } from "@/src/lib/indexnow";
 import { requirePermission } from "@/src/lib/auth";
 import { dbPostToView } from "@/src/lib/blog-service";
 import {
@@ -80,6 +81,10 @@ export async function POST(req: NextRequest) {
       featured: Boolean(body.featured),
       status,
     });
+
+    if (status === "published") {
+      after(() => pingIndexNow(["/blog", `/blog/${slug}`]));
+    }
 
     return NextResponse.json(dbPostToView(post), { status: 201 });
   } catch (e) {

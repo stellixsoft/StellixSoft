@@ -116,22 +116,22 @@ Ranked by expected impact on qualified leads.
 | 11 | Ask 5 past clients for reviews on Clutch and GoodFirms. Send them a direct link. | Owner | 3 new reviews |
 | 12 | Run PageSpeed Insights on mobile for the homepage, contact page and 3 lead-offer pages. Fix anything with LCP over 2.5 s or CLS over 0.1. Check the cost of the hero video and of third-party scripts (Warmly, Customer Hub, Clarity). | Claude | All 5 pages pass Core Web Vitals |
 
-### Phase 1 status (updated Nov 15, 2026)
+### Phase 1 status (updated Nov 29, 2026, evening)
 
 | # | Status |
 |---|---|
-| 1 | Open (owner). Search Console for stellixsoft.com is connected (Nov 11), but GA4 property 500359903 still returns a permission error, so lead events can't be checked from the weekly pass. |
-| 2 | Blocked: the owner needs to pick the lead sheet or CRM. |
+| 1 | Partly seen (Nov 22): GA4 recorded 2 `generate_lead` events from the contact form (Nov 16 and 17, both Direct, on /contact), so the form event works. If those were the owner's tests, there are still no real leads. Calendly was opened 5 times (2 visitors from Google organic) with no booking event, so the Calendly booking test is still open (owner). |
+| 2 | Mostly done Nov 29: the owner said to handle it, so Claude created the "Stellix Soft leads" Google Sheet in the owner's Drive and the contact form now copies every non-spam enquiry to it (status "new", or "not a fit" for vendor pitches). It turns on once the owner deploys the 10-line Apps Script and sets `LEAD_SHEET_WEBHOOK_URL` and `LEAD_SHEET_SECRET` in Vercel (docs/lead-sheet-apps-script.md). Still to add: landing page, UTM and `ai_referrer` fields. |
 | 3 | Open (owner). |
-| 4 | Done. Team size set to 50+ in schema and llms.txt (PR #5). The owner confirmed Fortune 500 clients under NDA on Nov 23, so the homepage hero line can stay; it is now in llms.txt, the Organization schema and the knowledge base (PR #20). |
+| 4 | Done Nov 29: 50+ everywhere (the owner said to pick one number; the three "Global Team of 55+ Experts" CTA blocks, the enterprise portal case study and four case-study team labels now say 50+). Fortune 500 clients under NDA confirmed Nov 23. The legacy page keeps "zero downtime" (owner, Nov 29). |
 | 5 | Done (PR #6, merged Nov 2): homepage, /pricing, legacy modernization, IoT and AI integration heroes now share one CTA block. Main CTA "Get a free project estimate" goes to /contact, secondary "Book a 15-min call" opens Calendly (matches the `15-minute-meeting` Calendly event; the owner confirmed 15 minutes on Nov 1, and the contact page, enterprise development page, schema and knowledge base were updated to match), and a click-to-call link shows on mobile. |
 | 6 | Done (PR #10, Nov 8): the visible form is now name, work email, company, "What do you need?", a budget range dropdown and a "How did you hear about us?" dropdown that includes "ChatGPT / AI assistant". Phone, "What can we help with?" and the two SMS opt-ins moved into a collapsed "Add a phone number or more details (optional)" section, which opens by itself if one of them has an error. The Privacy and Terms checkbox stays visible because it is required. A `contact_form_start` event fires on first focus (PR #9), so completion rate = `generate_lead` (contact_form) ÷ `contact_form_start` once GA4 for stellixsoft.com is connected. |
-| 7 | Static pages: every static title and meta was rewritten on Nov 1 (PR #7), so the next allowed rewrite is Dec 1. Blog titles: since Nov 23 they can be set in code through `src/data/blog-seo-enhancements.ts` (PR #20), which already retitled the Azure DevOps post and six others. Nov 29: that post dropped from 1,459 to 735 weekly impressions (position 8.5 to 9.4), still 0 clicks; give the new title two more weeks before changing it again. |
-| 8 | Open (owner). |
-| 9 | Blocked (owner). LocalBusiness schema needs the Houston street address and postal code, ideally the same as the Google Business Profile (task 8). The Organization schema already lists Houston, TX. |
+| 7 | Checked Nov 22 with Search Console data: no rewrite this month. The page-one, 30+ impression, 0-click pages are either brand sitelinks (/services, /contact, /pricing, /blog, /about: "stellix soft" queries), changed in the last 30 days, or ranked for junk comparison queries (/blog/azure-devops-vs-github-actions-enterprise: 2,089 impressions from "X vs github actions" queries) and anonymised queries (/blog/php2shell…). A title change would not bring qualified clicks. The bigger gap is ranking: /services/enterprise-development has 1,291 impressions at position 48 for "enterprise software development services". |
+| 8 | Mostly done (found Nov 29): a verified Google Business Profile "Stellix Soft LLC" already exists as a service-area business (US, Canada, UK, no public address), plus a verified "Stellix Soft" profile for the Islamabad office (DHA Phase 1). A service-area profile doesn't need a street address, so the schema stays address-free. Still open: check category, services, website link with UTM and photos on the LLC profile; add its Maps link to the Organization `sameAs`. |
+| 9 | Partly done (Nov 15): `ProfessionalService` (a LocalBusiness type) node for Stellix Soft LLC, Houston, TX, linked to the Organization as `parentOrganization`. No street address, hours, price range or ratings, because none are confirmed. Still open: street address (owner, once the Google Business Profile is claimed, task 8) and Review/AggregateRating (only if reviews are shown on the page). |
 | 10 | Done Nov 1 (robots.txt and llms.txt are live). |
-| 11 | Open (owner). |
-| 12 | In review (PR, Nov 15). A local Lighthouse mobile run showed the 8 MB hero video loading on phones, plus a second copy for the loop crossfade. Phones now get a 37 KB still frame from the video, and desktop downloads the video once. Homepage weight went from 16.8 MB to 2.1 MB and TBT from 1,150 ms to 20 ms. LCP is still about 3 s in the local lab run (text render delay), so the next step is the web fonts. PageSpeed Insights still hits its daily quota from the weekly pass. Nov 22 check: the web fonts are not the cause. They are five preloaded 8 KB files, and the unthrottled run paints the hero text at 0.2 s (FCP = LCP). The 3 s figure is Lighthouse's simulated mobile estimate, driven by JavaScript and CPU throttling. Real-user numbers need PageSpeed Insights or CrUX, which were over quota both weeks. |
+| 11 | Open (owner). Note Nov 29: the Islamabad profile's Google reviews are star ratings from people who appear to be staff, not clients, so don't use them as proof or in schema. Client reviews on Clutch and GoodFirms are still needed. |
+| 12 | Done Nov 22 (lab, mobile): home 99, /contact 100, /services/enterprise-development 100, legacy modernization 95, AI integration 97, IoT 99 on a second run (71 with a 4.7 s LCP on the first, which did not repeat). LCP 1.1 s and CLS ≤ 0.011 everywhere; TBT 50–270 ms. No field data yet (too little traffic). Every page with the hero video loaded ~18.9 MB because two `<video>` players each downloaded the 8.3 MB MP4. Fixed in the weekly PR: one download on desktop, none on phones, data-saver, slow connections or reduced motion. PR #16 (Nov 29) adds a 37 KB still frame from the video as the hero background, so phones see the image instead of a plain dark hero. |
 
 ---
 
@@ -299,8 +299,8 @@ AI assistants recommend providers they can (a) crawl, (b) understand as one cons
 
 | Phase | Task |
 |---|---|
-| 1 | Add **IndexNow** (Bing, Yandex, Seznam; not the Google Indexing API) to ping on publish for blog posts and new pages. |
-| 1 | Make sure each service page and pricing page opens with a 40 to 60 word "answer box" that states what the service is, who it's for, the price range and the timeline, in plain sentences an AI can quote. Status: done on enterprise development and IoT (Nov 9), legacy modernization and AI integration (Nov 22), and /pricing, mobile, dedicated team and staff augmentation (Nov 29), all in PR #16. Also on the .NET migration and RFID pages (PR #20). Every planned page now has one. |
+| 1 | ✅ Done Nov 29 (weekly PR). Add **IndexNow** (Bing, Yandex, Seznam; not the Google Indexing API) to ping on publish for blog posts and new pages. |
+| 1 | Make sure each service page and pricing page opens with a 40 to 60 word "answer box" that states what the service is, who it's for, the price range and the timeline, in plain sentences an AI can quote. Status: done on enterprise development and IoT (Nov 9), .NET migration and RFID (PR #20), and legacy modernization, AI integration, /pricing, mobile, dedicated team and staff augmentation (PR #16, merged Nov 29). Every planned page now has one. |
 | 2 | Add `FAQPage` schema with buyer questions (section 9) to every lead-offer page, and `HowTo`-style numbered process sections. |
 | 2 | Add "Last updated" dates and author or reviewer bylines (with a `Person` schema and LinkedIn `sameAs`) to blog posts and service pages. AI search favours fresh content with named authors. |
 | 2 | Publish comparison and "best X" pages buyers ask AI about, written fairly: "Best .NET modernization companies for mid-market", "RFID software vendors compared", "Private LLM deployment partners". Include competitors honestly, along with Stellix Soft's fit. |
@@ -373,9 +373,11 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 | 2026-11-10 | Blog renderer | Markdown pipe tables now render as HTML tables (previously shown as raw text) |
 | 2026-11-10 | Legacy 410 rules | Added /project-category/, /testimonials/, /skills/, /software-team, bare /category/, /ctg/ and /e/ (found in the Search Console 404 sample; 94% of that sample was /detail/, already 410) |
 | 2026-11-10 | Old WordPress posts | 301s from /custom-mobile-app-development-stellixsoft and /best-mobile-app-development-tools to the mobile service page, and /best-software-developers-eastern-europe to the dedicated team page |
-| 2026-11-15 | All pages with a video hero | Phones show a still frame instead of the hero video, and desktop loads the video once instead of twice |
+| 2026-11-15 | Site-wide schema | Added a `ProfessionalService` (LocalBusiness) node for Stellix Soft LLC, Houston, TX, linked to the Organization |
+| 2026-11-22 | Hero video (home, services, industries) | Second crossfade player no longer downloads the 8.3 MB MP4 in parallel (loads from cache halfway through); no video on screens under 768 px, data-saver, 2G/3G or reduced motion |
 | 2026-11-22 | /services/legacy-modernization, /services/ai-integration-services | Added an answer box under the hero: what it is, who it's for, cost range, timeline, proof |
 | 2026-11-29 | /pricing, /services/enterprise-mobile-app-development, /services/hire-dedicated-development-team, /services/staff-augmentation | Answer box under the hero with knowledge-base price bands, timeline or start time, and one proof link each |
+| 2026-11-29 | Hero video (home, services, industries) | 37 KB still frame from the video as the hero background, so phones and skipped-video visitors see the image instead of a plain dark hero |
 | 2026-11-23 | /contact, /pricing quote form | Vendor-pitch filter: required "What is your message about?" field, honeypot, minimum fill time, link limit and pitch/job phrase detection (`src/lib/lead-screening.ts`). Pitches are still emailed with a "[Not a lead]" subject tag; bots are dropped. `generate_lead` now fires only for genuine new-business enquiries (contact and quote forms) |
 | 2026-11-23 | Blog (mechanism) | New `src/data/blog-seo-enhancements.ts`: per-slug search title, meta, quick-answer box, extra sections and FAQs (with FAQPage schema), applied to CMS and static posts alike. Use it instead of editing the static file for CMS-served posts |
 | 2026-11-23 | /blog/vb-net-migration-strategies-modern-stack | Title "VB to .NET Migration: VB6 & VB.NET to .NET 8"; quick answer; VB6 vs VB.NET table; migration tools table; cost and timeline; 4 FAQs |
@@ -394,6 +396,9 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 | 2026-11-23 | /industries/healthcare-and-medtech | "Hospital and clinical software development" section with links to the HIPAA, FHIR and telemedicine posts |
 | 2026-11-23 | /services/dotnet-migration, /services/rfid-software-development | New service pages (lead offers 1 and 2) with FAQ, Service and breadcrumb schema; added to header, footer, services grid, sitemap, internal links and llms.txt |
 | 2026-11-23 | llms.txt, Organization schema, knowledge base | Fortune 500 clients under NDA |
+| 2026-11-29 | /contact form | Every non-spam enquiry also goes to the "Stellix Soft leads" Google Sheet once `LEAD_SHEET_WEBHOOK_URL` is set |
+| 2026-11-29 | Home, logistics, medical billing CTAs; 5 case studies | Team size 55+ → 50+ |
+| 2026-11-29 | IndexNow (all blog posts, any page) | Key file at /3a14a79093aaf5edd5f4791095ea92f6.txt; admin blog create, update and delete ping IndexNow for the post and /blog (production only); `npm run indexnow -- <paths>` or `--sitemap` for static pages after a deploy. Not the Google Indexing API |
 
 ## Weekly pass log
 
@@ -415,28 +420,30 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 
 ### Nov 15, 2026 (day 15, phase 1)
 
-- **Data:** Search Console is connected through the analytics connector. GA4 still returns a permission error for property 500359903, so leads are unknown.
-- **GSC, last 7 days (Nov 6–12 vs Oct 30–Nov 5):** 7 clicks vs 6, and 1,217 impressions vs 1,135.
-- **GSC, last 28 days (Oct 16–Nov 12 vs Sep 18–Oct 15):** 32 clicks vs 40, and 4,374 impressions vs 2,702 (+62%). Brand queries brought 13 of the 32 clicks, so non-brand was about 19 (target: 25 by Dec 1). Average position slipped from about 25 to about 35 as new, deeper pages started showing.
-- **Biggest no-click pages:** /services/enterprise-development (1,601 impressions, position 48; the Nov 8 keyword work is still settling), /blog/azure-devops-vs-github-actions-enterprise (730, position 12), /blog/iot-device-management-platform-architecture (193, position 48), /blog/headless-commerce-enterprise-ecommerce (154, position 45), /about (151, position 5.8), /blog/dedicated-development-team-vs-staff-augmentation (131, position 41).
-- **Shipped:** phase 1 task 12, the mobile hero video fix (in a PR).
-- **AI visibility panel:** not due.
+- **Health:** home, /contact, /pricing, the legacy modernization, IoT and AI integration pages, /blog, the 3 newest posts and the rewritten maintenance post all return 200. robots.txt (only /api/ and /admin disallowed; OAI-SearchBot and Perplexity-User named), sitemap.xml (89 URLs) and llms.txt are served. The /detail/ 410 could not be confirmed by the fetch tool (it reports any 4xx as an error); the unit tests cover the rule.
+- **Search Console (Nov 10–14, through the owner's Chrome):** indexing requested for 14 of the 21 sitemap pages Google had never crawled: the 6 service pages (AI integration, DevOps, mobile, dedicated team, legacy modernization, maintenance), the 4 industry pages and the /industries hub, the /tools hub and 2 of the 3 tool pages. Also requested: business process automation ("unknown to Google"), and the Salesforce, headless and maintenance posts and the equity case study. Still to request: /tools/iot-platform-demo, the compliance and multi-location case studies, /hannan, /imran, /privacy-policy and /terms-of-service. Chrome was off on Nov 15, so these and the check on earlier requests move to next week.
+- **Data:** not pulled. No Search Console or GA4 connector for stellixsoft.com, and the browser was unavailable. Leads, AI referrals and query groups are unknown this week.
+- **PageSpeed:** not run (needs the browser).
+- **Shipped:** phase 1 task 9, partly (LocalBusiness schema without a street address).
+- **AI visibility panel:** not due (first Sunday of the month).
 
 ### Nov 22, 2026 (day 22, phase 1)
 
-- **Data:** GA4 property 500359903 still returns a permission error, so leads are unknown. Search Console works.
-- **GSC, last 7 days (Nov 13–19 vs Nov 6–12):** 7 clicks vs 7, and 2,544 impressions vs 1,217 (+109%).
-- **GSC, last 28 days (Oct 23–Nov 19 vs Sep 25–Oct 22):** 28 clicks vs 36, and 5,957 impressions vs 3,005 (+98%). Brand queries brought 10 of the 28 clicks, so non-brand was about 18.
-- **Biggest opportunity:** /blog/azure-devops-vs-github-actions-enterprise had 2,089 impressions at position 9.1 with 0 clicks. It is now on page one, so its title is the top owner action (section 8 queue). Other no-click pages: /about (126 impressions, position 6.2; static title locked until Dec 1), /blog/dedicated-development-team-vs-staff-augmentation (132, position 41).
-- **Claim conflict:** the legacy modernization title, FAQ and schema promise "zero downtime", while the knowledge base says not to promise it before the team has seen the system. Owner to decide; the title can change on Dec 1.
-- **Shipped:** answer boxes on legacy modernization and AI integration (added to PR #16, which also has the mobile hero fix). PR #16 is still waiting for the owner to merge.
-- **AI visibility panel:** not due (first Sunday is Dec 6).
+- **Health:** home, /contact, /pricing, the legacy modernization, IoT and AI integration pages, /blog and the 3 newest posts return 200. robots.txt (only /api/ and /admin disallowed), sitemap.xml (91 URLs, now including the Elementa product pages) and llms.txt are served. The LocalBusiness schema is not live yet (PR #15 not merged).
+- **Search Console (owner's Chrome):** indexed pages 78, up from 64. Not indexed 845, down from about 2.9K (404s 2,768 → 773; crawled not indexed 98 → 60; discovered not indexed 21 → 2). All 21 never-crawled sitemap pages had indexing requested by Nov 17. Last 28 days: 28 clicks (36 before), 5,960 impressions (3,000 before), CTR 0.5%, position 29.3. Clicks are almost all brand ("stellix soft", "stellixsoft"); non-brand impressions are mostly /services/enterprise-development at position ~48.
+- **GA4 (property 500359903, last 28 days):** 2 `generate_lead` (contact form, Nov 16 and 17, Direct, /contact), 2 `contact_form_start`, 5 `calendly_open` (Google organic), 3 `cta_contact_click` (home 2, /about 1), 0 `ai_referral`. Sessions: Direct 504 (8.5% engaged, average 6 s, mostly bots), Organic 117 (47% engaged), Organic Social 19, Referral 18, AI Assistant 4 (ChatGPT 3). Leads month to date: 2 against the day-30 target of 3–5, possibly both owner tests.
+- **PageSpeed (mobile, lab):** all measured pages pass LCP and CLS; see Phase 1 task 12.
+- **Shipped:** hero video payload fix (phase 1 task 12), in the weekly PR.
+- **AI visibility panel:** not due (first Sunday of the month: Dec 6).
 
 ### Nov 29, 2026 (day 29, phase 1)
 
-- **Data:** GA4 property 500359903 still returns a permission error, so leads, CTA events and the bot filter can't be checked. Search Console works.
-- **GSC, last 7 days (Nov 20–26 vs Nov 13–19):** 3 clicks vs 7, and 1,607 impressions vs 2,544 (-37%). Average position slipped from 22 to about 31.
-- **GSC, last 28 days (Oct 30–Nov 26 vs Oct 2–29):** 23 clicks vs 40, and 6,503 impressions vs 3,500 (+86%). Brand queries brought 7 of the 23 clicks, so non-brand was about 16.
-- **Why the week dipped:** most of the drop is /blog/azure-devops-vs-github-actions-enterprise (1,459 to 735 impressions, position 8.5 to 9.4), which was retitled and expanded on Nov 23. Google often reshuffles a page for a week or two after a big rewrite, so no further change for now. /about is still on page one with 0 clicks (12 impressions, position 9.8); its title unlocks Dec 1.
-- **Shipped:** answer boxes on /pricing, mobile, dedicated team and staff augmentation, added to PR #16 (still waiting for the owner to merge, now with main merged in).
-- **Next:** Dec 6 is the first Sunday, so run the AI visibility panel. Static titles unlock Dec 1: /about and, if the owner agrees, the legacy page's "Zero Downtime" title.
+- **Health:** all key pages, /blog and the 3 newest posts (migrate-azure-devops-to-github, shadow-ai, prompt-injection) return 200. robots.txt (only /api/ and /admin disallowed), sitemap.xml (94 URLs, 50 posts, now with the .NET migration and RFID pages) and llms.txt are served.
+- **Search Console indexing:** 75 indexed (78 last week). Not indexed 526, down from 845 (404s 773 → 448; crawled not indexed 60 → 67, validation failed; discovered 1; redirect 7; canonical 3). 28 of the 67 crawled-not-indexed URLs are real pages, including /products, /services/automation-and-custom-apps, /services/salesforce-development, /services/blockchain-and-cryptography, /case-studies/logistics-management-platform and about 20 blog posts. These need stronger content and internal links rather than re-requests.
+- **Search Console (last 28 days):** 23 clicks (28 last week), 6,620 impressions (5,960), CTR 0.3%, position 29.4. Clicks are still brand ("stellix soft llc", "stellixsoft") and the homepage (19 of 23). Non-brand: "enterprise software development services" 522 impressions at position 51, "iot software development services" 202 at 64; /blog/azure-devops-vs-github-actions-enterprise 2,762 impressions at position 9 from "X vs github actions" junk queries. No title candidates: the only page-one 0-click page is that post, and those queries aren't buyers.
+- **GA4 (last 28 days):** 3 `generate_lead` (Nov 16, 17 and 23, all Direct), 4 `contact_form_start`, 8 `calendly_open`, 5 `cta_contact_click`, 0 `ai_referral`. Sessions: Direct 485 (6.6% engaged, bots), Organic 110 (47% engaged, 2 m 53 s), Organic Social 20, Referral 13, AI Assistant 3. Leads month to date: 3, at the low end of the day-30 target of 3–5.
+- **PageSpeed (mobile, lab):** home 96 (LCP 1.1 s, CLS 0.003, TBT 220 ms), /contact 89 (LCP 1.1 s, CLS 0, TBT 190 ms; 100 last week, rerun next pass).
+- **Owner items (owner said "do it all"):** team size set to 50+ everywhere; zero-downtime kept on the legacy page; `generate_lead` was already a GA4 key event; lead sheet created and wired (needs the Apps Script deploy); Google Business Profile already exists and is verified.
+- **IndexNow:** key file live after PR #15 merged; submitted /services/dotnet-migration (HTTP 200), /services/rfid-software-development, /services/enterprise-development, /services/iot-software, /products and the newest post.
+- **Shipped:** IndexNow (section 11, phase 1), in the weekly PR. Also answer boxes on /pricing, mobile, dedicated team and staff augmentation, plus the hero still frame on phones (PR #16).
+- **AI visibility panel:** due Dec 6 (first Sunday of the month).
