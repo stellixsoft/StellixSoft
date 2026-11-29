@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ServiceAnswerBox from "@/src/components/sections/services/service-answer-box";
 import EnterpriseMobileAppDevelopmentHero from "@/src/components/sections/services/enterprise-mobile-app-development/hero";
 import EnterpriseMobileEcosystems from "@/src/components/sections/services/enterprise-mobile-app-development/enterprise-mobile-ecosystems";
 import MobileAppsWeSpecializeIn from "@/src/components/sections/services/enterprise-mobile-app-development/mobile-apps-specialize";
@@ -141,6 +142,17 @@ export default function EnterpriseMobileAppDevelopmentPage() {
       <JsonLd data={breadcrumbLd} />
       <div>
         <EnterpriseMobileAppDevelopmentHero />
+        <ServiceAnswerBox
+          heading="Enterprise mobile apps for field teams and customers"
+          answer="Stellix Soft builds iOS and Android apps for staff and customers, mostly with Flutter or React Native, including offline use for field teams and connections to your ERP, CRM or APIs. A small app or MVP is typically $15,000 to $40,000 over 6 to 12 weeks; a larger platform runs $40,000 to $100,000 over 3 to 6 months."
+          facts={[
+            { label: "Who it's for", value: "Logistics, field service and operations teams that need apps for drivers, technicians or customers" },
+            { label: "Typical cost", value: "About $15,000 to $40,000 for an MVP; $40,000 to $100,000 for a platform" },
+            { label: "Timeline", value: "6 to 12 weeks for an MVP; 3 to 6 months for a larger platform" },
+            { label: "Proof", value: "A logistics company's driver app, dispatch and client portal" },
+          ]}
+          proof={{ href: "/case-studies/logistics-management-platform", label: "Read the logistics case study" }}
+        />
         <div
           className="h-1 w-full shrink-0"
           style={{ backgroundColor: "var(--color-electricBlue-solid)" }}

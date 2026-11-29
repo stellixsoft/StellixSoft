@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ServiceAnswerBox from "@/src/components/sections/services/service-answer-box";
 import StaffAugmentationHero from "@/src/components/sections/services/staff-augmentation/hero";
 import StaffAugmentationChooseModelSection from "@/src/components/sections/services/staff-augmentation/staff-augmentation-choose-model";
 import StaffAugmentationCostEfficiencySection from "@/src/components/sections/services/staff-augmentation/staff-augmentation-cost-efficiency";
@@ -107,6 +108,17 @@ export default function StaffAugmentationPage() {
       <JsonLd data={breadcrumbLd} />
       <div>
         <StaffAugmentationHero />
+        <ServiceAnswerBox
+          heading="Staff augmentation: senior engineers inside your team"
+          answer="Staff augmentation adds one or more senior engineers to your existing team. They work in your tools, standups and US business hours, while you keep day-to-day management. You interview every developer before they start, and most join about two weeks after approval. One engineer costs about $4,000 to $5,600 a month ($25 to $35 an hour)."
+          facts={[
+            { label: "Who it's for", value: "Engineering leaders who need senior skills without a long hiring cycle" },
+            { label: "Typical cost", value: "About $4,000 to $5,600 a month per engineer ($25 to $35 an hour)" },
+            { label: "Start", value: "Commonly about two weeks after you approve the people" },
+            { label: "Stacks", value: ".NET, MERN, MEAN, Next.js, Flutter, React Native, AWS, Azure and Google Cloud" },
+          ]}
+          proof={{ href: "/services/hire-dedicated-development-team", label: "Compare with a dedicated team" }}
+        />
         <div
           className="h-1 w-full shrink-0"
           style={{ backgroundColor: "var(--color-electricBlue-solid)" }}

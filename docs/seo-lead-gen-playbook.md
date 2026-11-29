@@ -308,7 +308,7 @@ AI assistants recommend providers they can (a) crawl, (b) understand as one cons
 | Phase | Task |
 |---|---|
 | 1 | ✅ Done Nov 29 (weekly PR). Add **IndexNow** (Bing, Yandex, Seznam; not the Google Indexing API) to ping on publish for blog posts and new pages. |
-| 1 | Make sure each service page and pricing page opens with a 40 to 60 word "answer box" that states what the service is, who it's for, the price range and the timeline, in plain sentences an AI can quote. |
+| 1 | Make sure each service page and pricing page opens with a 40 to 60 word "answer box" that states what the service is, who it's for, the price range and the timeline, in plain sentences an AI can quote. Status: done on enterprise development and IoT (Nov 9), .NET migration and RFID (PR #20), and legacy modernization, AI integration, /pricing, mobile, dedicated team and staff augmentation (PR #16, merged Nov 29). Every planned page now has one. |
 | 2 | Add `FAQPage` schema with buyer questions (section 9) to every lead-offer page, and `HowTo`-style numbered process sections. |
 | 2 | Add "Last updated" dates and author or reviewer bylines (with a `Person` schema and LinkedIn `sameAs`) to blog posts and service pages. AI search favours fresh content with named authors. |
 | 2 | Publish comparison and "best X" pages buyers ask AI about, written fairly: "Best .NET modernization companies for mid-market", "RFID software vendors compared", "Private LLM deployment partners". Include competitors honestly, along with Stellix Soft's fit. |
@@ -383,6 +383,8 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 | 2026-11-10 | Old WordPress posts | 301s from /custom-mobile-app-development-stellixsoft and /best-mobile-app-development-tools to the mobile service page, and /best-software-developers-eastern-europe to the dedicated team page |
 | 2026-11-15 | Site-wide schema | Added a `ProfessionalService` (LocalBusiness) node for Stellix Soft LLC, Houston, TX, linked to the Organization |
 | 2026-11-22 | Hero video (home, services, industries) | Second crossfade player no longer downloads the 8.3 MB MP4 in parallel (loads from cache halfway through); no video on screens under 768 px, data-saver, 2G/3G or reduced motion |
+| 2026-11-22 | /services/legacy-modernization, /services/ai-integration-services | Added an answer box under the hero: what it is, who it's for, cost range, timeline, proof |
+| 2026-11-29 | /pricing, /services/enterprise-mobile-app-development, /services/hire-dedicated-development-team, /services/staff-augmentation | Answer box under the hero with knowledge-base price bands, timeline or start time, and one proof link each |
 | 2026-11-23 | /contact, /pricing quote form | Vendor-pitch filter: required "What is your message about?" field, honeypot, minimum fill time, link limit and pitch/job phrase detection (`src/lib/lead-screening.ts`). Pitches are still emailed with a "[Not a lead]" subject tag; bots are dropped. `generate_lead` now fires only for genuine new-business enquiries (contact and quote forms) |
 | 2026-11-23 | Blog (mechanism) | New `src/data/blog-seo-enhancements.ts`: per-slug search title, meta, quick-answer box, extra sections and FAQs (with FAQPage schema), applied to CMS and static posts alike. Use it instead of editing the static file for CMS-served posts |
 | 2026-11-23 | /blog/vb-net-migration-strategies-modern-stack | Title "VB to .NET Migration: VB6 & VB.NET to .NET 8"; quick answer; VB6 vs VB.NET table; migration tools table; cost and timeline; 4 FAQs |
@@ -453,5 +455,6 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 - **Owner items (owner said "do it all"):** team size set to 50+ everywhere; zero-downtime kept on the legacy page; `generate_lead` was already a GA4 key event; lead sheet created and wired (needs the Apps Script deploy); Google Business Profile already exists and is verified.
 - **IndexNow:** key file live after PR #15 merged; submitted /services/dotnet-migration (HTTP 200), /services/rfid-software-development, /services/enterprise-development, /services/iot-software, /products and the newest post.
 - **Shipped:** IndexNow (section 11, phase 1), in the weekly PR.
+- **Also shipped (PR #16):** answer boxes on /pricing, mobile, dedicated team and staff augmentation.
 - **Also shipped (PR #8):** phase 2 task 2, the private AI deployment page, plus a still frame for the hero on phones. Static page titles (/about from Nov 30; /services, /contact, /pricing from Dec 1) are the first job of the Dec 6 pass.
 - **AI visibility panel:** due Dec 6 (first Sunday of the month).
