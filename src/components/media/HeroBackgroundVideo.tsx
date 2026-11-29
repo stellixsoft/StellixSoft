@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { HERO_VIDEO_SRC } from "@/src/lib/media-urls";
+import { HERO_POSTER_SRC, HERO_VIDEO_SRC } from "@/src/lib/media-urls";
 
 type Props = {
   className?: string;
@@ -48,6 +48,9 @@ export default function HeroBackgroundVideo({ className }: Props) {
     // Only the first player downloads up front. The second one (used for the
     // crossfade at the loop point) gets its source halfway through playback,
     // when the file is in the HTTP cache, instead of a second parallel download.
+    // Native loop is the fallback if the partner copy isn't ready at the seam.
+    a.loop = true;
+    b.loop = true;
     a.src = HERO_VIDEO_SRC;
     a.load();
     let bLoaded = false;
@@ -73,6 +76,8 @@ export default function HeroBackgroundVideo({ className }: Props) {
       if (!current.duration || !Number.isFinite(current.duration)) return;
       if (!bLoaded && current.currentTime >= current.duration / 2) loadB();
       if (current.currentTime < current.duration - 0.45) return;
+      // Partner not buffered yet: skip this seam rather than fade to black.
+      if (next.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
 
       swappingRef.current = true;
       try {
@@ -129,7 +134,8 @@ export default function HeroBackgroundVideo({ className }: Props) {
 
   return (
     <div
-      className={`${className ?? ""} bg-black overflow-hidden`.trim()}
+      className={`${className ?? ""} bg-black bg-cover bg-center overflow-hidden`.trim()}
+      style={{ backgroundImage: `url(${HERO_POSTER_SRC})` }}
       aria-hidden
     >
       {loadVideo ? (

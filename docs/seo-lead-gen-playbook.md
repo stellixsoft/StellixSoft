@@ -154,6 +154,14 @@ Ranked by expected impact on qualified leads.
 
 ---
 
+### Phase 2 status (updated Nov 29, 2026, started early)
+
+| # | Status |
+|---|---|
+| 1 | Done (PR #20, Nov 23): /services/rfid-software-development. |
+| 2 | In review (PR, Nov 29): /services/private-ai-deployment. Answer box, six things we build, four-step process, private vs connected AI, the Fortune 500 under-NDA block, six FAQs, and Service (pilot $10k–$15k Offer), FAQ and breadcrumb schema. Linked from the header, footer, services grid, AI integration page, sitemap, llms.txt and the knowledge base. **Owner, please check the claims:** no certification, BAA or audit report is claimed; pricing is the knowledge-base pilot range and "a few weeks to about three months"; hardware is "sized separately", with no number. |
+| 3 | Partly done: /services/dotnet-migration added in PR #20; /services/legacy-modernization itself not yet rebuilt. |
+
 ## 4. Phase 3, days 61–90 (Jan 1 – Jan 30): get mentioned off-site and scale what converts
 
 | # | Task | Owner | Done when |
@@ -396,6 +404,8 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 | 2026-11-29 | /contact form | Every non-spam enquiry also goes to the "Stellix Soft leads" Google Sheet once `LEAD_SHEET_WEBHOOK_URL` is set |
 | 2026-11-29 | Home, logistics, medical billing CTAs; 5 case studies | Team size 55+ → 50+ |
 | 2026-11-29 | IndexNow (all blog posts, any page) | Key file at /3a14a79093aaf5edd5f4791095ea92f6.txt; admin blog create, update and delete ping IndexNow for the post and /blog (production only); `npm run indexnow -- <paths>` or `--sitemap` for static pages after a deploy. Not the Google Indexing API |
+| 2026-11-29 | /services/private-ai-deployment | New service page (lead offer 3) with FAQ, Service and breadcrumb schema; added to header, footer, services grid, sitemap, llms.txt, knowledge base and the AI integration page's internal links |
+| 2026-11-29 | Hero video | Phones and skipped connections show a 23 KB still frame instead of a black box; native loop fallback if the crossfade partner isn't buffered; section backgrounds recompressed (background-url.webp 1.1 MB → 157 KB, cta-background.webp 277 → 230 KB) |
 
 ## Weekly pass log
 
@@ -443,4 +453,5 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 - **Owner items (owner said "do it all"):** team size set to 50+ everywhere; zero-downtime kept on the legacy page; `generate_lead` was already a GA4 key event; lead sheet created and wired (needs the Apps Script deploy); Google Business Profile already exists and is verified.
 - **IndexNow:** key file live after PR #15 merged; submitted /services/dotnet-migration (HTTP 200), /services/rfid-software-development, /services/enterprise-development, /services/iot-software, /products and the newest post.
 - **Shipped:** IndexNow (section 11, phase 1), in the weekly PR.
+- **Also shipped (PR #8):** phase 2 task 2, the private AI deployment page, plus a still frame for the hero on phones. Static page titles (/about from Nov 30; /services, /contact, /pricing from Dec 1) are the first job of the Dec 6 pass.
 - **AI visibility panel:** due Dec 6 (first Sunday of the month).

@@ -80,6 +80,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "medical-billing-services",
     "rfid-software-development",
     "ai-integration-services",
+    "private-ai-deployment",
     "salesforce-development",
     "staff-augmentation",
   ] as const;
