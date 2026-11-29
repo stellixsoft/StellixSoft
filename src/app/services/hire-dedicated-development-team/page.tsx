@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ServiceAnswerBox from "@/src/components/sections/services/service-answer-box";
 import DedicatedDevelopmentTeamsHero from "@/src/components/sections/services/dedicated-development-teams/hero";
 import DedicatedDevelopmentTeamModelIntro from "@/src/components/sections/services/dedicated-development-teams/dedicated-development-team-model-intro";
 import WhyHiringIsBroken from "@/src/components/sections/services/dedicated-development-teams/why-hiring-broken";
@@ -108,6 +109,17 @@ export default function DedicatedDevelopmentTeamsPage() {
       <JsonLd data={breadcrumbLd} />
       <div>
         <DedicatedDevelopmentTeamsHero />
+        <ServiceAnswerBox
+          heading="What you get with a dedicated development team"
+          answer="A dedicated team from Stellix Soft is senior developers who work only on your product, inside your Slack, Jira and GitHub, in US business hours. You interview and approve each person, and teams commonly start about two weeks after approval. One developer is about $4,000 to $5,600 a month; three are about $11,000 to $15,000."
+          facts={[
+            { label: "Who it's for", value: "Companies with an ongoing product build in .NET, MERN, MEAN, Next.js or mobile" },
+            { label: "Typical cost", value: "About $4,000 to $5,600 a month per developer; $11,000 to $15,000 for three" },
+            { label: "Start", value: "Commonly about two weeks after you approve the people" },
+            { label: "Proof", value: "A long-running dedicated team for a hardware manufacturer's portal and RFID software" },
+          ]}
+          proof={{ href: "/pricing", label: "See team pricing" }}
+        />
         <div
           className="h-1 w-full shrink-0"
           style={{ backgroundColor: "var(--color-electricBlue-solid)" }}

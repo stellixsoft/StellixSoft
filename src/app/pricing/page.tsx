@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ServiceAnswerBox from "@/src/components/sections/services/service-answer-box";
 import Hero from "../../components/sections/pricing/home";
 import PricingCards from "../../components/sections/pricing/pricing-cards";
 import CTAPilot from "../../components/sections/home/cta-pilot";
@@ -83,6 +84,17 @@ export default function PricingPage() {
       <JsonLd data={breadcrumbLd} />
       <div>
         <Hero />
+        <ServiceAnswerBox
+          heading="How much does custom software development cost?"
+          answer="Stellix Soft publishes typical ranges. One dedicated senior developer costs about $4,000 to $5,600 a month ($25 to $35 an hour), and a team of three about $11,000 to $15,000. A small app or MVP is about $15,000 to $40,000 over 6 to 12 weeks. A $10,000 to $15,000 pilot lets you test fit first."
+          facts={[
+            { label: "Dedicated developer", value: "About $4,000 to $5,600 a month ($25 to $35 an hour)" },
+            { label: "Team of 3 or 5+", value: "About $11,000 to $15,000 a month for 3; $17,000 to $24,000 for 5 or more" },
+            { label: "Small app or MVP", value: "About $15,000 to $40,000, often 6 to 12 weeks" },
+            { label: "Medium platform", value: "About $40,000 to $100,000, often 3 to 6 months" },
+          ]}
+          proof={{ href: "/contact", label: "Get a free project estimate" }}
+        />
         <PricingCards />
         <CompareRates />
         <YourQuote />
