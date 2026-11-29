@@ -298,6 +298,6 @@ export const multiLocationCaseStudy: CaseStudyContent = {
       "Clear delivery timeline and pricing",
     ],
     nextSlotLabel: "Next Available Slot: Feb 5th",
-    teamLabel: "55+ Experts Global",
+    teamLabel: "50+ Experts Global",
   },
 };
