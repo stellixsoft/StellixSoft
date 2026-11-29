@@ -11,7 +11,8 @@
     "db:seed": "tsx scripts/seed-firestore.ts",
     "copy:tinymce": "node scripts/copy-tinymce.mjs",
     "generate:media-manifest": "node scripts/generate-media-manifest.mjs",
-    "postinstall": "node scripts/copy-tinymce.mjs && node scripts/generate-media-manifest.mjs"
+    "postinstall": "node scripts/copy-tinymce.mjs && node scripts/generate-media-manifest.mjs",
+    "indexnow": "tsx scripts/indexnow-ping.ts"
   },
   "browserslist": [
     "chrome >= 111",
