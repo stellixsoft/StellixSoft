@@ -69,7 +69,7 @@ AI assistants already send visitors to case studies, pricing, the DevOps and mob
 1. Real leads per month over the last 3 to 6 months, from all sources including email, LinkedIn and referrals, plus how many became clients and the average first-contract value. Without this there is no baseline for lead-to-client rate or revenue per channel.
 2. A CRM or a shared lead sheet. Even a Google Sheet works. Claude can wire the contact form to also write to it.
 3. Google Business Profile status for Stellix Soft LLC (Houston): whether it exists, who owns it, and how many reviews it has.
-4. ~~The true team size.~~ Confirmed by the owner on 2026-11-01: 50+ engineers. The schema and llms.txt now match the About page. Still open: whether "Fortune 500" clients can be claimed. It appears in 28 places on the site and stays out of llms.txt until confirmed.
+4. ~~The true team size.~~ Confirmed by the owner on 2026-11-01: 50+ engineers. The schema and llms.txt now match the About page. Confirmed by the owner on 2026-11-23: Stellix Soft works for Fortune 500 clients, all under NDA. Say "Fortune 500, under NDA" and describe the work by industry and scope; never name or hint at a client. Now in llms.txt, the Organization schema and the knowledge base.
 5. Which clients can be named in case studies, and which reviews and testimonials can be quoted.
 6. An email tool for nurture sequences (Brevo, MailerLite, HubSpot free or similar).
 7. Whether any paid ads will run. If yes, the budget, so cost per lead can be tracked.
@@ -103,35 +103,35 @@ Ranked by expected impact on qualified leads.
 
 | # | Task | Owner | Done when |
 |---|---|---|---|
-| 1 | Partly seen (Nov 22): GA4 recorded 2 `generate_lead` events from the contact form (Nov 16 and 17, both Direct, on /contact), so the form event works. If those were the owner's tests, there are still no real leads. Calendly was opened 5 times (2 visitors from Google organic) with no booking event, so the Calendly booking test is still open (owner). |
+| 1 | Check that `generate_lead` arrives in GA4 for form and Calendly. Submit one test of each and confirm it appears under Realtime. | Owner, with Claude checking | Both events seen |
 | 2 | Send every contact form lead to a lead sheet or CRM as well as email, with source, landing page, UTM and `ai_referrer` fields. | Claude (code); Owner picks the tool | Every lead has a row |
 | 3 | Agree response rules: reply to every enquiry within 1 business hour, with a booking link in the first reply. Alerts go to email and phone. | Owner | Rule written and alerts on |
 | 4 | **Fix contradictory company facts** (team size, "Fortune 500", "remote-first" vs Houston) across About, the homepage, llms.txt and schema. | Owner gives the facts; Claude edits | One version everywhere |
 | 5 | Above-the-fold CTA audit on the homepage, the 3 lead-offer pages and /pricing: one main CTA ("Get a free project estimate"), one secondary ("Book a 20-min call"), and a click-to-call phone link on mobile. | Claude | Live |
 | 6 | Shorten the contact form to name, work email, company, "what do you need" and budget range (optional). Move the rest to after submit. | Claude | Live, with completion rate tracked |
-| 7 | Checked Nov 22 with Search Console data: no rewrite this month. The page-one, 30+ impression, 0-click pages are either brand sitelinks (/services, /contact, /pricing, /blog, /about: "stellix soft" queries), changed in the last 30 days, or ranked for junk comparison queries (/blog/azure-devops-vs-github-actions-enterprise: 2,089 impressions from "X vs github actions" queries) and anonymised queries (/blog/php2shell…). A title change would not bring qualified clicks. The bigger gap is ranking: /services/enterprise-development has 1,291 impressions at position 48 for "enterprise software development services". |
+| 7 | Rewrite the titles and metas for the page-one, no-click pages in the title queue below. This is the one rewrite for the month. | Owner in the blog admin (Claude drafts); Claude for static pages | Logged in the change log |
 | 8 | Claim and complete the Google Business Profile for Stellix Soft LLC, Houston: category "Software company", services, hours, photos, website with UTM, and the first 3 reviews. | Owner | Profile 100% complete |
 | 9 | Add **LocalBusiness** schema (Houston address) next to Organization, plus **Review/AggregateRating** only for reviews shown on the page. | Claude | Validated in Rich Results Test |
 | 10 | Allow the AI search crawlers `OAI-SearchBot` and `Perplexity-User` in robots.ts (GPTBot, ClaudeBot and PerplexityBot are already allowed). Update llms.txt so the lead offers are listed first, each with a one-line answer, a price range and a link. | Claude | Live |
 | 11 | Ask 5 past clients for reviews on Clutch and GoodFirms. Send them a direct link. | Owner | 3 new reviews |
-| 12 | Done Nov 22 (lab, mobile): home 99, /contact 100, /services/enterprise-development 100, legacy modernization 95, AI integration 97, IoT 99 on a second run (71 with a 4.7 s LCP on the first, which did not repeat). LCP 1.1 s and CLS ≤ 0.011 everywhere; TBT 50–270 ms. No field data yet (too little traffic). Every page with the hero video loaded ~18.9 MB because two `<video>` players each downloaded the 8.3 MB MP4. Fixed in the weekly PR: one download on desktop, none on phones, data-saver, slow connections or reduced motion. |
+| 12 | Run PageSpeed Insights on mobile for the homepage, contact page and 3 lead-offer pages. Fix anything with LCP over 2.5 s or CLS over 0.1. Check the cost of the hero video and of third-party scripts (Warmly, Customer Hub, Clarity). | Claude | All 5 pages pass Core Web Vitals |
 
 ### Phase 1 status (updated Nov 22, 2026)
 
 | # | Status |
 |---|---|
-| 1 | Open (owner). Can't be checked from the weekly pass until GA4 for stellixsoft.com is connected (see the weekly log). |
+| 1 | Partly seen (Nov 22): GA4 recorded 2 `generate_lead` events from the contact form (Nov 16 and 17, both Direct, on /contact), so the form event works. If those were the owner's tests, there are still no real leads. Calendly was opened 5 times (2 visitors from Google organic) with no booking event, so the Calendly booking test is still open (owner). |
 | 2 | Blocked: the owner needs to pick the lead sheet or CRM. |
 | 3 | Open (owner). |
 | 4 | Partly done: team size set to 50+ in schema and llms.txt (PR #5). Still open: the homepage hero still says "Powering device management for a Fortune 500 supply chain". |
 | 5 | Done (PR #6, merged Nov 2): homepage, /pricing, legacy modernization, IoT and AI integration heroes now share one CTA block. Main CTA "Get a free project estimate" goes to /contact, secondary "Book a 15-min call" opens Calendly (matches the `15-minute-meeting` Calendly event; the owner confirmed 15 minutes on Nov 1, and the contact page, enterprise development page, schema and knowledge base were updated to match), and a click-to-call link shows on mobile. |
 | 6 | Done (PR #10, Nov 8): the visible form is now name, work email, company, "What do you need?", a budget range dropdown and a "How did you hear about us?" dropdown that includes "ChatGPT / AI assistant". Phone, "What can we help with?" and the two SMS opt-ins moved into a collapsed "Add a phone number or more details (optional)" section, which opens by itself if one of them has an error. The Privacy and Terms checkbox stays visible because it is required. A `contact_form_start` event fires on first focus (PR #9), so completion rate = `generate_lead` (contact_form) ÷ `contact_form_start` once GA4 for stellixsoft.com is connected. |
-| 7 | Not started. Needs GSC data for stellixsoft.com to pick the pages. GSC can be read through the owner's Chrome when it is on; it was off during the Nov 15 pass. |
+| 7 | Checked Nov 22 with Search Console data: no rewrite this month. The page-one, 30+ impression, 0-click pages are either brand sitelinks (/services, /contact, /pricing, /blog, /about: "stellix soft" queries), changed in the last 30 days, or ranked for junk comparison queries (/blog/azure-devops-vs-github-actions-enterprise: 2,089 impressions from "X vs github actions" queries) and anonymised queries (/blog/php2shell…). A title change would not bring qualified clicks. The bigger gap is ranking: /services/enterprise-development has 1,291 impressions at position 48 for "enterprise software development services". |
 | 8 | Open (owner). |
 | 9 | Partly done (Nov 15): `ProfessionalService` (a LocalBusiness type) node for Stellix Soft LLC, Houston, TX, linked to the Organization as `parentOrganization`. No street address, hours, price range or ratings, because none are confirmed. Still open: street address (owner, once the Google Business Profile is claimed, task 8) and Review/AggregateRating (only if reviews are shown on the page). |
 | 10 | Done Nov 1 (robots.txt and llms.txt are live). |
 | 11 | Open (owner). |
-| 12 | Not started. PageSpeed Insights could not be reached from the weekly pass. |
+| 12 | Done Nov 22 (lab, mobile): home 99, /contact 100, /services/enterprise-development 100, legacy modernization 95, AI integration 97, IoT 99 on a second run (71 with a 4.7 s LCP on the first, which did not repeat). LCP 1.1 s and CLS ≤ 0.011 everywhere; TBT 50–270 ms. No field data yet (too little traffic). Every page with the hero video loaded ~18.9 MB because two `<video>` players each downloaded the 8.3 MB MP4. Fixed in the weekly PR: one download on desktop, none on phones, data-saver, slow connections or reduced motion. |
 
 ---
 
@@ -375,6 +375,24 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 | 2026-11-10 | Old WordPress posts | 301s from /custom-mobile-app-development-stellixsoft and /best-mobile-app-development-tools to the mobile service page, and /best-software-developers-eastern-europe to the dedicated team page |
 | 2026-11-15 | Site-wide schema | Added a `ProfessionalService` (LocalBusiness) node for Stellix Soft LLC, Houston, TX, linked to the Organization |
 | 2026-11-22 | Hero video (home, services, industries) | Second crossfade player no longer downloads the 8.3 MB MP4 in parallel (loads from cache halfway through); no video on screens under 768 px, data-saver, 2G/3G or reduced motion |
+| 2026-11-23 | /contact, /pricing quote form | Vendor-pitch filter: required "What is your message about?" field, honeypot, minimum fill time, link limit and pitch/job phrase detection (`src/lib/lead-screening.ts`). Pitches are still emailed with a "[Not a lead]" subject tag; bots are dropped. `generate_lead` now fires only for genuine new-business enquiries (contact and quote forms) |
+| 2026-11-23 | Blog (mechanism) | New `src/data/blog-seo-enhancements.ts`: per-slug search title, meta, quick-answer box, extra sections and FAQs (with FAQPage schema), applied to CMS and static posts alike. Use it instead of editing the static file for CMS-served posts |
+| 2026-11-23 | /blog/vb-net-migration-strategies-modern-stack | Title "VB to .NET Migration: VB6 & VB.NET to .NET 8"; quick answer; VB6 vs VB.NET table; migration tools table; cost and timeline; 4 FAQs |
+| 2026-11-23 | /blog/zero-downtime-database-migration-strategies | Title "Zero-Downtime Database Migration: CDC & Cutover"; quick answer; database live-migration table; cutover checklist; 3 FAQs; link to legacy and .NET migration pages |
+| 2026-11-23 | /blog/azure-devops-vs-github-actions-enterprise | Title "GitHub Actions vs Azure DevOps (2026 Guide)"; quick answer; feature table; pricing model; GitHub Enterprise vs Azure DevOps; "Is GitHub replacing Azure DevOps?"; Artifacts vs Packages; 3 FAQs |
+| 2026-11-23 | /blog/real-time-logistics-tracking-system-architecture | Title "Real-Time Logistics Tracking: Truck APIs & ETAs"; direct answer to the truck API question; capability table; 2 FAQs |
+| 2026-11-23 | /blog/dedicated-development-team-vs-staff-augmentation | Title "Staff Augmentation vs Dedicated Team: Cost & Fit"; quick answer with real rates; three-model comparison table |
+| 2026-11-23 | /blog/headless-commerce-enterprise-ecommerce | Title "Enterprise Headless Commerce: Architecture Guide"; headless vs monolithic, platform, B2B, OMS/ERP and migration sections; 3 FAQs |
+| 2026-11-23 | /blog/iot-device-management-platform-architecture | Title "IoT Device Management Architecture Guide"; five-layer table; platform comparison; OTA at scale; 2 FAQs |
+| 2026-11-23 | 14 related posts | Closing internal link to the enterprise, IoT, maintenance or .NET migration service page |
+| 2026-11-23 | /blog/migrate-azure-devops-to-github | New post |
+| 2026-11-23 | /services/enterprise-development | Fortune 500 under-NDA proof block; cost table; "why a mid-size partner"; single-tenant to multi-tenant re-architecture; case study links; Service schema Offer with price range. Title unchanged (next allowed Dec 9) |
+| 2026-11-23 | /services/iot-software | Delivery phases, stack, links to RFID page, tools and 5 IoT guides; Fortune 500 under-NDA block. Title unchanged (next allowed Dec 9) |
+| 2026-11-23 | /services/e-commerce-development | New "Headless commerce development services" section (#headless-commerce) |
+| 2026-11-23 | /services/maintenance-support | Title "Enterprise Software Maintenance & Support Services"; meta with plan price |
+| 2026-11-23 | /industries/healthcare-and-medtech | "Hospital and clinical software development" section with links to the HIPAA, FHIR and telemedicine posts |
+| 2026-11-23 | /services/dotnet-migration, /services/rfid-software-development | New service pages (lead offers 1 and 2) with FAQ, Service and breadcrumb schema; added to header, footer, services grid, sitemap, internal links and llms.txt |
+| 2026-11-23 | llms.txt, Organization schema, knowledge base | Fortune 500 clients under NDA |
 
 ## Weekly pass log
 
