@@ -1,4 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
+import { pingIndexNow } from "@/src/lib/indexnow";
 import { requirePermission } from "@/src/lib/auth";
 import { dbPostToView } from "@/src/lib/blog-service";
 import {
@@ -107,6 +108,12 @@ export async function PUT(req: NextRequest, context: RouteContext) {
       status,
     });
 
+    if (status === "published" || existing.status === "published") {
+      const paths = ["/blog", `/blog/${slug}`];
+      if (existing.slug && existing.slug !== slug) paths.push(`/blog/${existing.slug}`);
+      after(() => pingIndexNow(paths));
+    }
+
     return NextResponse.json(dbPostToView(post));
   } catch (e) {
     console.error(e);
@@ -120,7 +127,11 @@ export async function DELETE(_req: NextRequest, context: RouteContext) {
 
   const { id } = await context.params;
   try {
+    const existing = await getBlogPostById(id);
     await deleteBlogPost(id);
+    if (existing?.status === "published") {
+      after(() => pingIndexNow(["/blog", `/blog/${existing.slug}`]));
+    }
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: "Failed to delete" }, { status: 500 });

@@ -126,7 +126,7 @@ export default function MedicalBillingCta() {
                 •
               </span>
               <span className="text-xs font-medium uppercase tracking-wider opacity-95">
-                Global Team of 55+ Experts
+                Global Team of 50+ Experts
               </span>
             </div>
           </div>

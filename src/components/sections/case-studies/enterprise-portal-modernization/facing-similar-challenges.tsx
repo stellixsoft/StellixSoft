@@ -119,7 +119,7 @@ export default function EnterprisePortalFacingSimilarChallenges() {
                 Global Team
               </p>
               <p className="mt-1 text-base font-semibold text-[var(--color-deepSpace)]">
-                55+ Enterprise Specialists
+                50+ Enterprise Specialists
               </p>
             </div>
             <CalendlyScheduleButton

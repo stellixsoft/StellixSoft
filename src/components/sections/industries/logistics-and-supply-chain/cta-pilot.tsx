@@ -88,7 +88,7 @@ export default function CTAPilot() {
               </div>
               <span className="hidden sm:inline text-white/50">•</span>
               <span className="text-sm md:text-md font-normal uppercase tracking-wider">
-                Global Team of 55+ Experts
+                Global Team of 50+ Experts
               </span>
             </div>
           </div>

@@ -10,19 +10,7 @@ type Props = {
 /**
  * Seamless looping hero background: two muted videos crossfade at the loop
  * point so there is no visible stop / restart hitch.
- *
- * The 8 MB video only loads on desktop-width screens without reduced motion or
- * data saver. Everyone else (and desktop until the video plays) sees a ~23 KB
- * still frame, which keeps mobile pages light for Core Web Vitals.
  */
-function shouldLoadVideo(): boolean {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
-  if (!window.matchMedia("(min-width: 768px)").matches) return false;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-  return !connection?.saveData;
-}
-
 export default function HeroBackgroundVideo({ className }: Props) {
   const aRef = useRef<HTMLVideoElement>(null);
   const bRef = useRef<HTMLVideoElement>(null);
@@ -33,7 +21,11 @@ export default function HeroBackgroundVideo({ className }: Props) {
   const [active, setActive] = useState<"a" | "b">("a");
 
   useEffect(() => {
-    if (!shouldLoadVideo()) return;
+    // The MP4 is ~8 MB. Skip it where it costs the visitor most and adds least:
+    // phones, data-saver, slow connections and reduced-motion. The hero keeps
+    // its dark background and overlay, which is also what shows before the
+    // video starts on desktop.
+    if (shouldSkipHeroVideo()) return;
     const start = () => setLoadVideo(true);
     if (typeof window !== "undefined") {
       const ric = window.requestIdleCallback;
@@ -53,15 +45,18 @@ export default function HeroBackgroundVideo({ className }: Props) {
     const b = bRef.current;
     if (!a || !b) return;
 
+    // Only the first player downloads up front. The second one (used for the
+    // crossfade at the loop point) gets its source halfway through playback,
+    // when the file is in the HTTP cache, instead of a second parallel download.
     // Native loop is the fallback if the partner copy isn't ready at the seam.
     a.loop = true;
     b.loop = true;
     a.src = HERO_VIDEO_SRC;
     a.load();
-    // The crossfade partner only needs the file once the first copy can play
-    // through, so the two elements don't download it in parallel.
-    const loadPartner = () => {
-      if (b.src) return;
+    let bLoaded = false;
+    const loadB = () => {
+      if (bLoaded) return;
+      bLoaded = true;
       b.src = HERO_VIDEO_SRC;
       b.load();
     };
@@ -79,8 +74,9 @@ export default function HeroBackgroundVideo({ className }: Props) {
       const nextKey = from === "a" ? "b" : "a";
 
       if (!current.duration || !Number.isFinite(current.duration)) return;
+      if (!bLoaded && current.currentTime >= current.duration / 2) loadB();
       if (current.currentTime < current.duration - 0.45) return;
-      // Partner not buffered yet: this copy keeps looping on its own.
+      // Partner not buffered yet: skip this seam rather than fade to black.
       if (next.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
 
       swappingRef.current = true;
@@ -118,7 +114,6 @@ export default function HeroBackgroundVideo({ className }: Props) {
     b.addEventListener("timeupdate", onBTime);
     a.addEventListener("playing", onAReady);
     a.addEventListener("loadeddata", onAReady);
-    a.addEventListener("canplaythrough", loadPartner);
     document.addEventListener("visibilitychange", keepPlaying);
     window.addEventListener("focus", keepPlaying);
 
@@ -127,7 +122,6 @@ export default function HeroBackgroundVideo({ className }: Props) {
       b.removeEventListener("timeupdate", onBTime);
       a.removeEventListener("playing", onAReady);
       a.removeEventListener("loadeddata", onAReady);
-      a.removeEventListener("canplaythrough", loadPartner);
       document.removeEventListener("visibilitychange", keepPlaying);
       window.removeEventListener("focus", keepPlaying);
     };
@@ -158,10 +152,22 @@ export default function HeroBackgroundVideo({ className }: Props) {
             className={videoClass("b")}
             muted
             playsInline
-            preload="auto"
+            preload="none"
           />
         </>
       ) : null}
     </div>
   );
+}
+
+type NetworkInformationLike = { saveData?: boolean; effectiveType?: string };
+
+function shouldSkipHeroVideo(): boolean {
+  if (typeof window === "undefined") return true;
+  if (window.matchMedia?.("(max-width: 767px)").matches) return true;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return true;
+  const conn = (navigator as Navigator & { connection?: NetworkInformationLike }).connection;
+  if (conn?.saveData) return true;
+  if (conn?.effectiveType && /(^|-)2g$|^3g$/.test(conn.effectiveType)) return true;
+  return false;
 }
