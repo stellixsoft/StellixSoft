@@ -116,17 +116,17 @@ Ranked by expected impact on qualified leads.
 | 11 | Ask 5 past clients for reviews on Clutch and GoodFirms. Send them a direct link. | Owner | 3 new reviews |
 | 12 | Run PageSpeed Insights on mobile for the homepage, contact page and 3 lead-offer pages. Fix anything with LCP over 2.5 s or CLS over 0.1. Check the cost of the hero video and of third-party scripts (Warmly, Customer Hub, Clarity). | Claude | All 5 pages pass Core Web Vitals |
 
-### Phase 1 status (updated Nov 22, 2026)
+### Phase 1 status (updated Nov 29, 2026)
 
 | # | Status |
 |---|---|
 | 1 | Open (owner). Can't be checked from the weekly pass until GA4 for stellixsoft.com is connected (see the weekly log). |
 | 2 | Blocked: the owner needs to pick the lead sheet or CRM. |
 | 3 | Open (owner). |
-| 4 | Partly done: team size set to 50+ in schema and llms.txt (PR #5). Still open: the homepage hero still says "Powering device management for a Fortune 500 supply chain". |
+| 4 | Done: team size 50+ (PR #5); Fortune 500 clients confirmed by the owner on Nov 23 as "Fortune 500, under NDA", now used consistently (PR #20). |
 | 5 | Done (PR #6, merged Nov 2): homepage, /pricing, legacy modernization, IoT and AI integration heroes now share one CTA block. Main CTA "Get a free project estimate" goes to /contact, secondary "Book a 15-min call" opens Calendly (matches the `15-minute-meeting` Calendly event; the owner confirmed 15 minutes on Nov 1, and the contact page, enterprise development page, schema and knowledge base were updated to match), and a click-to-call link shows on mobile. |
 | 6 | Done (PR #10, Nov 8): the visible form is now name, work email, company, "What do you need?", a budget range dropdown and a "How did you hear about us?" dropdown that includes "ChatGPT / AI assistant". Phone, "What can we help with?" and the two SMS opt-ins moved into a collapsed "Add a phone number or more details (optional)" section, which opens by itself if one of them has an error. The Privacy and Terms checkbox stays visible because it is required. A `contact_form_start` event fires on first focus (PR #9), so completion rate = `generate_lead` (contact_form) ÷ `contact_form_start` once GA4 for stellixsoft.com is connected. |
-| 7 | In progress. Search Console for stellixsoft.com is connected as of Nov 15. Static candidates (/about, /services, /blog, /contact, /pricing, the portal case study) were all changed Oct 31–Nov 9, so they stay frozen until Dec 1. Three blog titles are proposed for the owner in the Nov 15 weekly log. |
+| 7 | Partly done. Blog titles for the Azure DevOps vs GitHub Actions, zero-downtime, logistics tracking, VB.NET and other top posts were rewritten on Nov 23 through `src/data/blog-seo-enhancements.ts` (PR #20). Static pages (/about, /services, /contact, /pricing) become eligible Nov 30–Dec 1; they are the Dec 6 pass's first job. |
 | 8 | Open (owner). |
 | 9 | In review (PR, Nov 15): a `ProfessionalService` (LocalBusiness) node for Stellix Soft LLC, Houston, in the site-wide schema graph, linked to the Organization by `parentOrganization`. City and region only, because no street address is published. Hours Mon–Fri 08:00–17:00 local time (the site's 9 AM–6 PM Eastern). No `AggregateRating`: the site shows no rated reviews, so adding one would break Google's rules. Owner: run https://stellixsoft.com/contact through the Rich Results Test after merge, and send the street address if it can be public. |
 | 10 | Done Nov 1 (robots.txt and llms.txt are live). |
@@ -153,6 +153,14 @@ Ranked by expected impact on qualified leads.
 | 12 | First A/B tests (section 5). | Claude | 2 tests running |
 
 ---
+
+### Phase 2 status (updated Nov 29, 2026, started early)
+
+| # | Status |
+|---|---|
+| 1 | Done (PR #20, Nov 23): /services/rfid-software-development. |
+| 2 | In review (PR, Nov 29): /services/private-ai-deployment. Answer box, six things we build, four-step process, private vs connected AI, the Fortune 500 under-NDA block, six FAQs, and Service (pilot $10k–$15k Offer), FAQ and breadcrumb schema. Linked from the header, footer, services grid, AI integration page, sitemap, llms.txt and the knowledge base. **Owner, please check the claims:** no certification, BAA or audit report is claimed; pricing is the knowledge-base pilot range and "a few weeks to about three months"; hardware is "sized separately", with no number. |
+| 3 | Partly done: /services/dotnet-migration added in PR #20; /services/legacy-modernization itself not yet rebuilt. |
 
 ## 4. Phase 3, days 61–90 (Jan 1 – Jan 30): get mentioned off-site and scale what converts
 
@@ -395,6 +403,14 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 
 ## Weekly pass log
 
+### Nov 29, 2026 (day 29, phase 1)
+
+- **Leads (GA4):** not pulled. GA4 property 500359903 is still not shared with the analytics connector.
+- **Search Console, 28 days to Nov 26:** 23 clicks and 6,503 impressions (CTR 0.35%, average position 29.2), against 40 clicks and 3,500 impressions in the 28 days before. **Last 7 days:** 3 clicks and 1,607 impressions, against 7 and 2,544. Impressions keep rising while clicks fall. Brand searches gave 7 of the 23 clicks.
+- **Biggest page:** the Azure DevOps vs GitHub Actions post had 2,692 impressions at position 8.9 and 0 clicks. Its new title went live on Nov 23, so the effect will show from about Dec 6.
+- **Page one with 30+ impressions and 0 clicks, now eligible:** /about (99 impressions, position 7.1) from Nov 30, and /services, /contact and /pricing from Dec 1. They are the first job of the Dec 6 pass.
+- **Shipped:** phase 2 task 2 (private AI deployment page), in the same PR as tasks 9 and 12.
+
 ### Nov 22, 2026 (day 22, phase 1)
 
 - **Leads (GA4):** not pulled. GA4 property 500359903 is still not shared with the analytics connector.
@@ -433,3 +449,4 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 - **AI visibility panel:** not due (runs on the first Sunday of the month).
 | 2026-11-15 | Site-wide schema | Added a ProfessionalService (LocalBusiness) node for Stellix Soft LLC, Houston, with hours and parentOrganization; no rating markup |
 | 2026-11-22 | All pages with a hero video | Video loads only on desktop widths (no reduced motion or data saver); phones get a 23 KB still frame; desktop downloads the video once instead of twice; section backgrounds recompressed (1.1 MB → 157 KB) |
+| 2026-11-29 | /services/private-ai-deployment | New service page (lead offer 3) with FAQ, Service and breadcrumb schema; added to header, footer, services grid, sitemap, llms.txt, knowledge base and the AI integration page's internal links |

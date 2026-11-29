@@ -134,7 +134,7 @@ A useful first project is one workflow with a number they already care about: ho
 Good questions: which workflow, where the data lives, whether it is allowed to leave the building, what “good” looks like in a number, and who in security has to approve it.
 
 Page for the connected offering: https://stellixsoft.com/services/ai-integration-services
-Onsite deployment is sold in this conversation even though it is not a separate marketing page. Do not tell the buyer it is missing from the website.
+Page for onsite or private deployment: https://stellixsoft.com/services/private-ai-deployment
 
 ### Enterprise systems
 

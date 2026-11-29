@@ -21,9 +21,26 @@ export const serviceInternalLinksBySlug: Record<string, InternalLinkItem[]> = {
       description: "Build platforms that host AI features at scale.",
     },
     {
+      href: "/services/private-ai-deployment",
+      label: "Private AI deployment",
+      description: "On-premise or private-cloud LLMs when your data can't leave your network.",
+    },
+  ],
+  "private-ai-deployment": [
+    {
+      href: "/services/ai-integration-services",
+      label: "AI integration services",
+      description: "Connected AI through OpenAI, Anthropic or Google when your policies allow it.",
+    },
+    {
       href: "/blog/shadow-ai-sovereign-offline-llms",
       label: "Shadow AI and offline LLMs",
       description: "Why public AI tools leak company data, and when a private model is the better control.",
+    },
+    {
+      href: "/industries/healthcare-and-medtech",
+      label: "Healthcare & medtech software",
+      description: "Clinical and hospital systems where patient data has to stay inside.",
     },
   ],
   "business-process-automation": [
