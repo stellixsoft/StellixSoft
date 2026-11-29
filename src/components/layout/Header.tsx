@@ -13,6 +13,7 @@ const navLinks = [
     href: "/services",
     dropdown: [
       { href: "/services/ai-integration-services", label: "AI Integration Services" },
+      { href: "/services/private-ai-deployment", label: "Private AI Deployment" },
       { href: "/services/business-process-automation", label: "Business Process Automation" },
       { href: "/services/blockchain-and-cryptography", label: "Blockchain and Cryptography" },
       { href: "/services/hire-dedicated-development-team", label: "Dedicated Development Teams" },

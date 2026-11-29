@@ -126,6 +126,14 @@ const services = [
     href: "/services/ai-integration-services",
     icon: "/assets/images/industry-one.png",
   },
+  {
+    img: "/assets/images/industry-one-img.webp",
+    title: "Private AI Deployment",
+    description:
+      "On-premise and private-cloud LLMs for teams whose data can't leave their network.",
+    href: "/services/private-ai-deployment",
+    icon: "/assets/images/industry-one.png",
+  },
 ];
 
 export default function ServicesGrid() {

@@ -131,7 +131,7 @@ Ranked by expected impact on qualified leads.
 | 9 | Partly done (Nov 15): `ProfessionalService` (a LocalBusiness type) node for Stellix Soft LLC, Houston, TX, linked to the Organization as `parentOrganization`. No street address, hours, price range or ratings, because none are confirmed. Still open: street address (owner, once the Google Business Profile is claimed, task 8) and Review/AggregateRating (only if reviews are shown on the page). |
 | 10 | Done Nov 1 (robots.txt and llms.txt are live). |
 | 11 | Open (owner). Note Nov 29: the Islamabad profile's Google reviews are star ratings from people who appear to be staff, not clients, so don't use them as proof or in schema. Client reviews on Clutch and GoodFirms are still needed. |
-| 12 | Done Nov 22 (lab, mobile): home 99, /contact 100, /services/enterprise-development 100, legacy modernization 95, AI integration 97, IoT 99 on a second run (71 with a 4.7 s LCP on the first, which did not repeat). LCP 1.1 s and CLS ≤ 0.011 everywhere; TBT 50–270 ms. No field data yet (too little traffic). Every page with the hero video loaded ~18.9 MB because two `<video>` players each downloaded the 8.3 MB MP4. Fixed in the weekly PR: one download on desktop, none on phones, data-saver, slow connections or reduced motion. PR #16 (Nov 29) adds a 37 KB still frame from the video as the hero background, so phones see the image instead of a plain dark hero. |
+| 12 | Done Nov 22 (lab, mobile): home 99, /contact 100, /services/enterprise-development 100, legacy modernization 95, AI integration 97, IoT 99 on a second run (71 with a 4.7 s LCP on the first, which did not repeat). LCP 1.1 s and CLS ≤ 0.011 everywhere; TBT 50–270 ms. No field data yet (too little traffic). Every page with the hero video loaded ~18.9 MB because two `<video>` players each downloaded the 8.3 MB MP4. Fixed in the weekly PR: one download on desktop, none on phones, data-saver, slow connections or reduced motion. |
 
 ---
 
@@ -153,6 +153,14 @@ Ranked by expected impact on qualified leads.
 | 12 | First A/B tests (section 5). | Claude | 2 tests running |
 
 ---
+
+### Phase 2 status (updated Nov 29, 2026, started early)
+
+| # | Status |
+|---|---|
+| 1 | Done (PR #20, Nov 23): /services/rfid-software-development. |
+| 2 | In review (PR, Nov 29): /services/private-ai-deployment. Answer box, six things we build, four-step process, private vs connected AI, the Fortune 500 under-NDA block, six FAQs, and Service (pilot $10k–$15k Offer), FAQ and breadcrumb schema. Linked from the header, footer, services grid, AI integration page, sitemap, llms.txt and the knowledge base. **Owner, please check the claims:** no certification, BAA or audit report is claimed; pricing is the knowledge-base pilot range and "a few weeks to about three months"; hardware is "sized separately", with no number. |
+| 3 | Partly done: /services/dotnet-migration added in PR #20; /services/legacy-modernization itself not yet rebuilt. |
 
 ## 4. Phase 3, days 61–90 (Jan 1 – Jan 30): get mentioned off-site and scale what converts
 
@@ -377,7 +385,6 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 | 2026-11-22 | Hero video (home, services, industries) | Second crossfade player no longer downloads the 8.3 MB MP4 in parallel (loads from cache halfway through); no video on screens under 768 px, data-saver, 2G/3G or reduced motion |
 | 2026-11-22 | /services/legacy-modernization, /services/ai-integration-services | Added an answer box under the hero: what it is, who it's for, cost range, timeline, proof |
 | 2026-11-29 | /pricing, /services/enterprise-mobile-app-development, /services/hire-dedicated-development-team, /services/staff-augmentation | Answer box under the hero with knowledge-base price bands, timeline or start time, and one proof link each |
-| 2026-11-29 | Hero video (home, services, industries) | 37 KB still frame from the video as the hero background, so phones and skipped-video visitors see the image instead of a plain dark hero |
 | 2026-11-23 | /contact, /pricing quote form | Vendor-pitch filter: required "What is your message about?" field, honeypot, minimum fill time, link limit and pitch/job phrase detection (`src/lib/lead-screening.ts`). Pitches are still emailed with a "[Not a lead]" subject tag; bots are dropped. `generate_lead` now fires only for genuine new-business enquiries (contact and quote forms) |
 | 2026-11-23 | Blog (mechanism) | New `src/data/blog-seo-enhancements.ts`: per-slug search title, meta, quick-answer box, extra sections and FAQs (with FAQPage schema), applied to CMS and static posts alike. Use it instead of editing the static file for CMS-served posts |
 | 2026-11-23 | /blog/vb-net-migration-strategies-modern-stack | Title "VB to .NET Migration: VB6 & VB.NET to .NET 8"; quick answer; VB6 vs VB.NET table; migration tools table; cost and timeline; 4 FAQs |
@@ -399,6 +406,8 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 | 2026-11-29 | /contact form | Every non-spam enquiry also goes to the "Stellix Soft leads" Google Sheet once `LEAD_SHEET_WEBHOOK_URL` is set |
 | 2026-11-29 | Home, logistics, medical billing CTAs; 5 case studies | Team size 55+ → 50+ |
 | 2026-11-29 | IndexNow (all blog posts, any page) | Key file at /3a14a79093aaf5edd5f4791095ea92f6.txt; admin blog create, update and delete ping IndexNow for the post and /blog (production only); `npm run indexnow -- <paths>` or `--sitemap` for static pages after a deploy. Not the Google Indexing API |
+| 2026-11-29 | /services/private-ai-deployment | New service page (lead offer 3) with FAQ, Service and breadcrumb schema; added to header, footer, services grid, sitemap, llms.txt, knowledge base and the AI integration page's internal links |
+| 2026-11-29 | Hero video | Phones and skipped connections show a 23 KB still frame instead of a black box; native loop fallback if the crossfade partner isn't buffered; section backgrounds recompressed (background-url.webp 1.1 MB → 157 KB, cta-background.webp 277 → 230 KB) |
 
 ## Weekly pass log
 
@@ -445,5 +454,7 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 - **PageSpeed (mobile, lab):** home 96 (LCP 1.1 s, CLS 0.003, TBT 220 ms), /contact 89 (LCP 1.1 s, CLS 0, TBT 190 ms; 100 last week, rerun next pass).
 - **Owner items (owner said "do it all"):** team size set to 50+ everywhere; zero-downtime kept on the legacy page; `generate_lead` was already a GA4 key event; lead sheet created and wired (needs the Apps Script deploy); Google Business Profile already exists and is verified.
 - **IndexNow:** key file live after PR #15 merged; submitted /services/dotnet-migration (HTTP 200), /services/rfid-software-development, /services/enterprise-development, /services/iot-software, /products and the newest post.
-- **Shipped:** IndexNow (section 11, phase 1), in the weekly PR. Also answer boxes on /pricing, mobile, dedicated team and staff augmentation, plus the hero still frame on phones (PR #16).
+- **Shipped:** IndexNow (section 11, phase 1), in the weekly PR.
+- **Also shipped (PR #16):** answer boxes on /pricing, mobile, dedicated team and staff augmentation.
+- **Also shipped (PR #8):** phase 2 task 2, the private AI deployment page, plus a still frame for the hero on phones. Static page titles (/about from Nov 30; /services, /contact, /pricing from Dec 1) are the first job of the Dec 6 pass.
 - **AI visibility panel:** due Dec 6 (first Sunday of the month).

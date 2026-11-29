@@ -15,6 +15,7 @@ const servicesLinks = [
   { href: "/services/hire-dedicated-development-team", label: "Dedicated Teams" },
   { href: "/services/devops-and-cloud-services", label: "Cloud & DevOps" },
   { href: "/services/ai-integration-services", label: "AI Integration Services" },
+  { href: "/services/private-ai-deployment", label: "Private AI Deployment" },
 ];
 
 const industriesLinks = [

@@ -31,6 +31,7 @@ Free tools: https://stellixsoft.com/tools/rfid-roi-calculator, https://stellixso
 ### Secure AI integration, including private or onsite deployment
 Adds AI to real business workflows: document and invoice extraction, classification, support and internal knowledge assistants, ticket routing, and search. AI can run through a provider such as OpenAI, Anthropic or Google, or inside the client's own network or data center when the data cannot leave. A focused integration usually takes a few weeks to about three months. A pilot is often $10,000 to $15,000.
 URL: https://stellixsoft.com/services/ai-integration-services
+Private / on-premise AI (model and data stay inside the client's network): https://stellixsoft.com/services/private-ai-deployment
 
 ### Enterprise systems
 Portals, ERP- and CRM-style applications, operations platforms, multi-tenant SaaS, and real-time dashboards.

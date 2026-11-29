@@ -73,8 +73,8 @@
     "url": "/assets/images/background-url.webp",
     "name": "background-url.webp",
     "ext": "webp",
-    "size": 1122116,
-    "modifiedAt": "2026-10-31T02:55:23.443Z"
+    "size": 156812,
+    "modifiedAt": "2026-11-22T04:10:47.400Z"
   },
   {
     "url": "/assets/images/blue-tick.svg",
@@ -241,8 +241,8 @@
     "url": "/assets/images/cta-background.webp",
     "name": "cta-background.webp",
     "ext": "webp",
-    "size": 276896,
-    "modifiedAt": "2026-10-31T02:55:23.695Z"
+    "size": 229774,
+    "modifiedAt": "2026-11-22T04:10:41.244Z"
   },
   {
     "url": "/assets/images/custom-internal.jpg",
@@ -390,13 +390,6 @@
     "ext": "webp",
     "size": 396030,
     "modifiedAt": "2026-10-31T02:55:23.923Z"
-  },
-  {
-    "url": "/assets/images/hero-video-poster.webp",
-    "name": "hero-video-poster.webp",
-    "ext": "webp",
-    "size": 36700,
-    "modifiedAt": "2026-11-15T04:07:49.138Z"
   },
   {
     "url": "/assets/images/high-angle.jpg",
@@ -873,6 +866,13 @@
     "ext": "webp",
     "size": 574510,
     "modifiedAt": "2026-10-31T02:55:24.327Z"
+  },
+  {
+    "url": "/assets/videos/hero-mobile-poster.webp",
+    "name": "hero-mobile-poster.webp",
+    "ext": "webp",
+    "size": 23150,
+    "modifiedAt": "2026-11-22T04:07:38.044Z"
   },
   {
     "url": "/assets/videos/hero-poster.jpg",
