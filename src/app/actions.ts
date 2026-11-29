@@ -1,6 +1,8 @@
 "use server";
 
 import { sendEmail } from "@/src/lib/email";
+import { after } from "next/server";
+import { appendLeadToSheet } from "@/src/lib/lead-sheet";
 import { ENQUIRY_TYPES, type EnquiryType, screenEnquiry } from "@/src/lib/lead-screening";
 import {
   isLabTool,
@@ -217,6 +219,26 @@ export async function submitContactForm(
         <p style="margin-top:16px;font-size:12px;color:#999">Submitted at ${new Date().toISOString()}</p>
       `,
     });
+
+    after(() =>
+      appendLeadToSheet({
+        date: new Date().toISOString().slice(0, 16).replace("T", " "),
+        name,
+        company,
+        email: emailRaw,
+        source: "Contact form",
+        heardFrom: hear,
+        need: project,
+        budget: budgetLine,
+        status: screening.verdict === "solicitation" ? "not a fit" : "new",
+        notes: [
+          enquiryType ? ENQUIRY_TYPES[enquiryType] : "",
+          screening.verdict === "solicitation" ? `Filtered: ${screening.reasons.join("; ")}` : "",
+        ]
+          .filter(Boolean)
+          .join(" | "),
+      }),
+    );
 
     return {
       success: true,
