@@ -4,7 +4,7 @@ import Counter from "../../components/sections/industries/counter";
 import Core from "../../components/sections/industries/our-core";
 import CTAPilot from "../../components/sections/home/cta-pilot";
 import StandardCompliance from "../../components/sections/industries/standard-compliance";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import { collectionPageJsonLd } from "@/src/lib/schema";
 import { buildPageMetadata } from "@/src/lib/seo-metadata";
 
@@ -25,7 +25,7 @@ const collectionLd = collectionPageJsonLd({
 export default function IndustriesPage() {
   return (
     <>
-      <JsonLd data={collectionLd} />
+      <JsonLd encoded={encodeJsonLd(collectionLd)} />
       <Hero />
       <Counter />
       <Core />

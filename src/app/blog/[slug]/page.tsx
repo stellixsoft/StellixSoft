@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import {
   getBlogCoverImageSrc,
   getBlogPostBySlug,
@@ -82,16 +82,16 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   return (
     <>
-      <JsonLd data={jsonLd} />
+      <JsonLd encoded={encodeJsonLd(jsonLd)} />
       {faqs.length > 0 ? (
         <JsonLd
-          data={faqPageJsonLd(
+          encoded={encodeJsonLd(faqPageJsonLd(
             faqs.map((f) => ({
               "@type": "Question" as const,
               name: f.question,
               acceptedAnswer: { "@type": "Answer" as const, text: f.answer },
             })),
-          )}
+          ))}
         />
       ) : null}
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import BlogHero from "../../components/sections/blog/blog-hero";
 import BlogGrid from "../../components/sections/blog/blog-grid";
 import CTAPilot from "../../components/sections/home/cta-pilot";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import { collectionPageJsonLd } from "@/src/lib/schema";
 import { buildPageMetadata } from "@/src/lib/seo-metadata";
 import { getPublishedBlogPosts } from "@/src/lib/blog-service";
@@ -28,7 +28,7 @@ export default async function BlogPage() {
 
   return (
     <>
-      <JsonLd data={collectionLd} />
+      <JsonLd encoded={encodeJsonLd(collectionLd)} />
       <div>
         <BlogHero />
         <BlogGrid posts={posts} />

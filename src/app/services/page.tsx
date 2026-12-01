@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Hero from "../../components/sections/services/hero";
 import ServicesGrid from "../../components/sections/services/services-grid";
 import CTAPilot from "../../components/sections/home/cta-pilot";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import { collectionPageJsonLd } from "@/src/lib/schema";
 import { buildPageMetadata } from "@/src/lib/seo-metadata";
 
@@ -30,7 +30,7 @@ const collectionLd = collectionPageJsonLd({
 export default function ServicesPage() {
   return (
     <>
-      <JsonLd data={collectionLd} />
+      <JsonLd encoded={encodeJsonLd(collectionLd)} />
       <div>
         <Hero />
         <div

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import CaseStudyPageLayout from "@/src/components/sections/case-studies/shared/case-study-page-layout";
 import { complianceCaseStudy } from "@/src/data/case-studies/compliance";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import { articleCaseStudyJsonLd } from "@/src/lib/schema";
 import { buildPageMetadata } from "@/src/lib/seo-metadata";
 
@@ -26,7 +26,7 @@ const articleLd = articleCaseStudyJsonLd({
 export default function ComplianceAndAuditManagementSystemPage() {
   return (
     <>
-      <JsonLd data={articleLd} />
+      <JsonLd encoded={encodeJsonLd(articleLd)} />
       <CaseStudyPageLayout data={complianceCaseStudy} />
     </>
   );

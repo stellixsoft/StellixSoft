@@ -9,7 +9,7 @@ import EnterprisePortalResults from "../../../components/sections/case-studies/e
 import EnterprisePortalTestimonial from "../../../components/sections/case-studies/enterprise-portal-modernization/testimonial";
 import EnterprisePortalFacingSimilarChallenges from "../../../components/sections/case-studies/enterprise-portal-modernization/facing-similar-challenges";
 import CTAPilot from "../../../components/sections/home/cta-pilot";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import { articleCaseStudyJsonLd } from "@/src/lib/schema";
 import { buildPageMetadata } from "@/src/lib/seo-metadata";
 
@@ -40,7 +40,7 @@ const articleLd = articleCaseStudyJsonLd({
 export default function EnterprisePortalModernizationPage() {
   return (
     <>
-      <JsonLd data={articleLd} />
+      <JsonLd encoded={encodeJsonLd(articleLd)} />
       <div>
         <EnterprisePortalModernizationHero />
         <div

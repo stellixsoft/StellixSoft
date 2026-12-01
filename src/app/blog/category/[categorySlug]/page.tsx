@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import BlogHero from "@/src/components/sections/blog/blog-hero";
 import BlogGrid from "@/src/components/sections/blog/blog-grid";
 import CTAPilot from "@/src/components/sections/home/cta-pilot";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import { collectionPageJsonLd } from "@/src/lib/schema";
 import { buildPageMetadata } from "@/src/lib/seo-metadata";
 import { blogCategories } from "@/src/data/blog-posts";
@@ -54,7 +54,7 @@ export default async function BlogCategoryPage({ params }: CategoryPageProps) {
 
   return (
     <>
-      <JsonLd data={collectionLd} />
+      <JsonLd encoded={encodeJsonLd(collectionLd)} />
       <div>
         <BlogHero />
         <BlogGrid posts={posts} />

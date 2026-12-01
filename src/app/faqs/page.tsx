@@ -4,7 +4,7 @@ import CalendlyScheduleButton from "@/src/components/calendly-schedule-button";
 import { ScheduleArrowIcon } from "@/src/components/ui/schedule-arrow-icon";
 import CTAPilot from "@/src/components/sections/home/cta-pilot";
 import FaqsPageContent from "@/src/components/sections/faqs/faqs-page-content";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import { breadcrumbJsonLd, faqPageJsonLd } from "@/src/lib/schema";
 import {
   siteFaqSections,
@@ -38,8 +38,8 @@ const faqLd = faqPageJsonLd(siteFaqSectionsToJsonLd());
 export default function FaqsPage() {
   return (
     <>
-      <JsonLd data={faqLd} />
-      <JsonLd data={breadcrumbLd} />
+      <JsonLd encoded={encodeJsonLd(faqLd)} />
+      <JsonLd encoded={encodeJsonLd(breadcrumbLd)} />
       <div>
         <section className="relative py-40 flex items-center justify-center overflow-hidden -mt-[100px] min-h-[calc(80vh+120px)]">
           <HeroBackgroundVideo className="absolute inset-0 w-full h-full object-cover" />

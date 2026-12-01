@@ -4,7 +4,7 @@ import EnterprisePortalModernizationOverview from "../../components/sections/cas
 import CaseStudiesGrid from "../../components/sections/case-studies/case-grid";
 import CaseStudiesIndustriesServed from "../../components/sections/case-studies/industries-we-served";
 import CTAPilot from "../../components/sections/home/cta-pilot";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import { collectionPageJsonLd } from "@/src/lib/schema";
 import { buildPageMetadata } from "@/src/lib/seo-metadata";
 
@@ -25,7 +25,7 @@ const collectionLd = collectionPageJsonLd({
 export default function CaseStudiesPage() {
   return (
     <>
-      <JsonLd data={collectionLd} />
+      <JsonLd encoded={encodeJsonLd(collectionLd)} />
       <div>
         <CaseStudiesHero />
         <div

@@ -8,7 +8,7 @@ import WhyEnterpriseTeamsChooseStellixsoft from "../../../components/sections/in
 import HowWeWorkWithEnterpriseClients from "../../../components/sections/industries/enterprise-software-development/engagement-models";
 import EnterpriseSecurityCompliance from "../../../components/sections/industries/enterprise-software-development/security-compliance";
 import CTAPilot from "../../../components/sections/home/cta-pilot";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/src/lib/schema";
 import { buildPageMetadata } from "@/src/lib/seo-metadata";
 
@@ -39,8 +39,8 @@ const breadcrumbLd = breadcrumbJsonLd([
 export default function EnterpriseSoftwareDevelopmentPage() {
   return (
     <>
-      <JsonLd data={serviceLd} />
-      <JsonLd data={breadcrumbLd} />
+      <JsonLd encoded={encodeJsonLd(serviceLd)} />
+      <JsonLd encoded={encodeJsonLd(breadcrumbLd)} />
       <div>
         <EnterpriseSoftwareDevelopmentHero />
         <EnterpriseTrackRecord />

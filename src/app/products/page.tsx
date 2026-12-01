@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ElementaLogo from "@/src/components/products/elementa-logo";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import { collectionPageJsonLd } from "@/src/lib/schema";
 import { buildPageMetadata } from "@/src/lib/seo-metadata";
 import {
@@ -27,7 +27,7 @@ const collectionLd = collectionPageJsonLd({
 export default function ProductsPage() {
   return (
     <>
-      <JsonLd data={collectionLd} />
+      <JsonLd encoded={encodeJsonLd(collectionLd)} />
       <section className="relative -mt-[100px] overflow-hidden bg-[var(--color-deepSpace)] px-6 pb-16 pt-[164px] text-white md:pb-20 md:pt-[196px]">
         <div
           className="pointer-events-none absolute inset-0 opacity-60"

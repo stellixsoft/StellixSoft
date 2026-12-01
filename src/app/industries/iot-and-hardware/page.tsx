@@ -8,7 +8,7 @@ import SoftwareDivision from "../../../components/sections/industries/iot-and-ha
 import DeviceType from "../../../components/sections/industries/iot-and-hardware/device-type";
 import IoTTechnologyStack from "../../../components/sections/industries/iot-and-hardware/iot-technology-stack";
 import HardwareComparison from "../../../components/sections/industries/iot-and-hardware/hardware-comparison";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/src/lib/schema";
 import { buildPageMetadata } from "@/src/lib/seo-metadata";
 
@@ -39,8 +39,8 @@ const breadcrumbLd = breadcrumbJsonLd([
 export default function IoTAndHardwarePage() {
   return (
     <>
-      <JsonLd data={serviceLd} />
-      <JsonLd data={breadcrumbLd} />
+      <JsonLd encoded={encodeJsonLd(serviceLd)} />
+      <JsonLd encoded={encodeJsonLd(breadcrumbLd)} />
       <div>
         <IoTAndHardwareHero />
         <IndustryStack />

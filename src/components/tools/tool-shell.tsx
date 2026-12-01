@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import { breadcrumbJsonLd, orgRef } from "@/src/lib/schema";
 import { absoluteUrl } from "@/src/lib/site-url";
 
@@ -25,7 +25,7 @@ export function ToolShell({
   return (
     <>
       <JsonLd
-        data={{
+        encoded={encodeJsonLd({
           "@context": "https://schema.org",
           "@type": "WebApplication",
           name: title,
@@ -41,14 +41,14 @@ export function ToolShell({
           },
           provider: orgRef(),
           publisher: orgRef(),
-        }}
+        })}
       />
       <JsonLd
-        data={breadcrumbJsonLd([
+        encoded={encodeJsonLd(breadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Engineering Lab", path: "/tools" },
           { name: title, path },
-        ])}
+        ]))}
       />
       <header className="lab-hero">
         <div className="lab-container">

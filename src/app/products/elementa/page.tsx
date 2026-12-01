@@ -3,7 +3,7 @@ import Link from "next/link";
 import ElementaLogo from "@/src/components/products/elementa-logo";
 import StatusBadge from "@/src/components/products/status-badge";
 import StoreBadge from "@/src/components/products/store-badge";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import { breadcrumbJsonLd } from "@/src/lib/schema";
 import { buildPageMetadata } from "@/src/lib/seo-metadata";
 import {
@@ -59,8 +59,8 @@ function ExternalArrow() {
 export default function ElementaPage() {
   return (
     <>
-      <JsonLd data={elementaJsonLd()} />
-      <JsonLd data={breadcrumbLd} />
+      <JsonLd encoded={encodeJsonLd(elementaJsonLd())} />
+      <JsonLd encoded={encodeJsonLd(breadcrumbLd)} />
 
       {/* Hero */}
       <section className="relative -mt-[100px] overflow-hidden bg-[var(--color-deepSpace)] px-6 pb-16 pt-[164px] text-white md:pb-24 md:pt-[196px]">

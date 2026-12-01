@@ -9,7 +9,7 @@ import MedicalBillingSophisticatedSolutions from "@/src/components/sections/serv
 import MedicalBillingFeaturesRelyOn from "@/src/components/sections/services/medical-billing-services/features-rely-on";
 import MedicalBillingCta from "@/src/components/sections/services/medical-billing-services/medical-billing-cta";
 import ServiceFaqs from "@/src/components/sections/services/shared-faqs";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import {
   breadcrumbJsonLd,
   faqPageJsonLd,
@@ -101,9 +101,9 @@ const breadcrumbLd = breadcrumbJsonLd([
 export default function MedicalBillingServicesPage() {
   return (
     <>
-      <JsonLd data={faqPageJsonLd(faqMainEntity)} />
-      <JsonLd data={serviceLd} />
-      <JsonLd data={breadcrumbLd} />
+      <JsonLd encoded={encodeJsonLd(faqPageJsonLd(faqMainEntity))} />
+      <JsonLd encoded={encodeJsonLd(serviceLd)} />
+      <JsonLd encoded={encodeJsonLd(breadcrumbLd)} />
       <div>
         <MedicalBillingHero />
         {/* <div

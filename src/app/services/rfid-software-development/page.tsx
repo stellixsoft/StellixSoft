@@ -7,7 +7,7 @@ import ServiceAnswerBox from "@/src/components/sections/services/service-answer-
 import ServiceFaqs from "@/src/components/sections/services/shared-faqs";
 import ServiceInternalLinks from "@/src/components/sections/services/service-internal-links";
 import CTAPilot from "@/src/components/sections/home/cta-pilot";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import {
   breadcrumbJsonLd,
   faqPageJsonLd,
@@ -103,9 +103,9 @@ const builds = [
 export default function RfidSoftwareDevelopmentPage() {
   return (
     <>
-      <JsonLd data={faqPageJsonLd(faqMainEntity)} />
-      <JsonLd data={serviceLd} />
-      <JsonLd data={breadcrumbLd} />
+      <JsonLd encoded={encodeJsonLd(faqPageJsonLd(faqMainEntity))} />
+      <JsonLd encoded={encodeJsonLd(serviceLd)} />
+      <JsonLd encoded={encodeJsonLd(breadcrumbLd)} />
       <div>
         <SimpleServiceHero
           title="RFID Software Development for Asset and Inventory Tracking"

@@ -9,7 +9,7 @@ import OurTeam from "../../components/sections/about/our-team";
 import OurValues from "../../components/sections/about/our-values";
 import WhoWeWork from "../../components/sections/about/who-we-work";
 import OurClientsSay from "../../components/sections/about/our-clients-say";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import { aboutPageJsonLd } from "@/src/lib/schema";
 import { buildPageMetadata } from "@/src/lib/seo-metadata";
 
@@ -23,7 +23,7 @@ export const metadata: Metadata = buildPageMetadata({
 export default function AboutPage() {
   return (
     <>
-      <JsonLd data={aboutPageJsonLd()} />
+      <JsonLd encoded={encodeJsonLd(aboutPageJsonLd())} />
       <div>
         <Hero />
         <WhoWeAre />

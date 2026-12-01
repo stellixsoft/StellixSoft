@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import {
   breadcrumbJsonLd,
   collectionPageJsonLd,
@@ -80,20 +80,20 @@ export default function EngineeringLab() {
   return (
     <>
       <JsonLd
-        data={collectionPageJsonLd({
+        encoded={encodeJsonLd(collectionPageJsonLd({
           name: "Stellix Soft Engineering Lab",
           description:
             "Free enterprise planning tools for RFID ROI, .NET modernization, and IoT operations.",
           path: "/tools",
-        })}
+        }))}
       />
       <JsonLd
-        data={breadcrumbJsonLd([
+        encoded={encodeJsonLd(breadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Engineering Lab", path: "/tools" },
-        ])}
+        ]))}
       />
-      <JsonLd data={itemListLd} />
+      <JsonLd encoded={encodeJsonLd(itemListLd)} />
       <header className="lab-hero">
         <div className="lab-container">
           <span className="lab-eyebrow">Stellix Soft Engineering Lab</span>

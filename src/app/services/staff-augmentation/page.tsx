@@ -19,7 +19,7 @@ import StaffAugmentationFAQs from "@/src/components/sections/services/staff-augm
 import RiskFreeTrial from "@/src/components/sections/services/staff-augmentation/risk-free-trial";
 import CTAPilot from "@/src/components/sections/home/cta-pilot";
 import ServiceInternalLinks from "@/src/components/sections/services/service-internal-links";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import {
   breadcrumbJsonLd,
   faqPageJsonLd,
@@ -103,9 +103,9 @@ const breadcrumbLd = breadcrumbJsonLd([
 export default function StaffAugmentationPage() {
   return (
     <>
-      <JsonLd data={faqPageJsonLd(faqMainEntity)} />
-      <JsonLd data={serviceLd} />
-      <JsonLd data={breadcrumbLd} />
+      <JsonLd encoded={encodeJsonLd(faqPageJsonLd(faqMainEntity))} />
+      <JsonLd encoded={encodeJsonLd(serviceLd)} />
+      <JsonLd encoded={encodeJsonLd(breadcrumbLd)} />
       <div>
         <StaffAugmentationHero />
         <ServiceAnswerBox

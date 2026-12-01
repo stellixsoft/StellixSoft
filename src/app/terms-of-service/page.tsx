@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalDocument } from "@/src/components/legal/legal-document";
 import TermsOfServiceHero from "@/src/components/sections/legal/terms-of-service-hero";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import {
   LEGAL_CONTACT_EMAIL,
   LEGAL_LAST_UPDATED,
@@ -38,8 +38,8 @@ const breadcrumbLd = breadcrumbJsonLd([
 export default function TermsOfServicePage() {
   return (
     <>
-      <JsonLd data={webPageLd} />
-      <JsonLd data={breadcrumbLd} />
+      <JsonLd encoded={encodeJsonLd(webPageLd)} />
+      <JsonLd encoded={encodeJsonLd(breadcrumbLd)} />
       <TermsOfServiceHero />
       <LegalDocument
         title="Terms of Service"

@@ -7,7 +7,7 @@ import CompareRates from "../../components/sections/pricing/compare-rates";
 import YourQuote from "../../components/sections/pricing/your-quote";
 import FAQs from "../../components/sections/pricing/faqs";
 import RequestAQuote from "../../components/sections/pricing/request-a-quote";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import {
   breadcrumbJsonLd,
   faqPageJsonLd,
@@ -80,8 +80,8 @@ const breadcrumbLd = breadcrumbJsonLd([
 export default function PricingPage() {
   return (
     <>
-      <JsonLd data={faqPageJsonLd(pricingFaqMainEntity)} />
-      <JsonLd data={breadcrumbLd} />
+      <JsonLd encoded={encodeJsonLd(faqPageJsonLd(pricingFaqMainEntity))} />
+      <JsonLd encoded={encodeJsonLd(breadcrumbLd)} />
       <div>
         <Hero />
         <ServiceAnswerBox

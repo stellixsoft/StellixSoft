@@ -6,7 +6,7 @@ import AfterYourReach from "../../components/sections/contact/after-your-reach";
 import QuickInfo from "../../components/sections/contact/quick-info";
 import WeAreBased from "../../components/sections/contact/we-are-based";
 import TrustedBy from "../../components/sections/contact/trusted-by";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import { contactPageJsonLd } from "@/src/lib/schema";
 import { buildPageMetadata } from "@/src/lib/seo-metadata";
 
@@ -35,7 +35,7 @@ export default async function Contact({
 
   return (
     <>
-      <JsonLd data={contactPageJsonLd()} />
+      <JsonLd encoded={encodeJsonLd(contactPageJsonLd())} />
       <div>
         <Hero />
         <ContactForm

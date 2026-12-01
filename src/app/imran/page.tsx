@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import BusinessCardPage from "@/src/components/sections/hannan/business-card-page";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import { IMRAN_BUSINESS_CARD } from "@/src/lib/business-cards";
 import { createBusinessCardQrSvg } from "@/src/lib/business-card-qr";
 import { personBusinessCardJsonLd } from "@/src/lib/schema";
@@ -18,7 +18,7 @@ export default async function ImranPage() {
 
   return (
     <>
-      <JsonLd data={personBusinessCardJsonLd(IMRAN_BUSINESS_CARD)} />
+      <JsonLd encoded={encodeJsonLd(personBusinessCardJsonLd(IMRAN_BUSINESS_CARD))} />
       <BusinessCardPage card={IMRAN_BUSINESS_CARD} qrSvg={qrSvg} />
     </>
   );

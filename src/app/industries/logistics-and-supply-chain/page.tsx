@@ -9,7 +9,7 @@ import ShipmentLifecycleFlow from "../../../components/sections/industries/logis
 import SystemsWeIntegrateWith from "../../../components/sections/industries/logistics-and-supply-chain/system-we-integrate-with";
 import CTAPilot from "../../../components/sections/industries/logistics-and-supply-chain/cta-pilot";
 import Testimonial from "../../../components/sections/industries/logistics-and-supply-chain/testimonial";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/src/lib/schema";
 import { buildPageMetadata } from "@/src/lib/seo-metadata";
 
@@ -40,8 +40,8 @@ const breadcrumbLd = breadcrumbJsonLd([
 export default function LogisticsAndSupplyChainPage() {
   return (
     <>
-      <JsonLd data={serviceLd} />
-      <JsonLd data={breadcrumbLd} />
+      <JsonLd encoded={encodeJsonLd(serviceLd)} />
+      <JsonLd encoded={encodeJsonLd(breadcrumbLd)} />
       <div>
         <LogisticsAndSupplyChainHero />
         <ZBLines />

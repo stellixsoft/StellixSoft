@@ -9,7 +9,7 @@ import HealthcareTechnologyStack from "../../../components/sections/industries/h
 import HealthcareOrganizationsWeWorkWith from "../../../components/sections/industries/healthcare-and-medtech/organizations-we-work-with";
 import WhyHealthcareOrganizationsChooseUs from "../../../components/sections/industries/healthcare-and-medtech/why-choose-us";
 import CTAPilot from "../../../components/sections/home/cta-pilot";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/src/lib/schema";
 import HospitalClinicalSoftware from "@/src/components/sections/industries/healthcare-and-medtech/hospital-clinical-software";
 import { buildPageMetadata } from "@/src/lib/seo-metadata";
@@ -41,8 +41,8 @@ const breadcrumbLd = breadcrumbJsonLd([
 export default function HealthcareAndMedtechPage() {
   return (
     <>
-      <JsonLd data={serviceLd} />
-      <JsonLd data={breadcrumbLd} />
+      <JsonLd encoded={encodeJsonLd(serviceLd)} />
+      <JsonLd encoded={encodeJsonLd(breadcrumbLd)} />
       <div>
         <HealthcareHero />
         <HIPPA />

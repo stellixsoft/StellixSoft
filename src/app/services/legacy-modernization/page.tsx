@@ -18,7 +18,7 @@ import Testimonial from "@/src/components/sections/industries/logistics-and-supp
 import FAQs from "@/src/components/sections/services/legacy-modernization/faqs";
 import CTAPilot from "@/src/components/sections/home/cta-pilot";
 import ServiceInternalLinks from "@/src/components/sections/services/service-internal-links";
-import { JsonLd } from "@/src/components/seo/json-ld";
+import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
 import {
   breadcrumbJsonLd,
   faqPageJsonLd,
@@ -102,9 +102,9 @@ const breadcrumbLd = breadcrumbJsonLd([
 export default function LegacyModernizationPage() {
   return (
     <>
-      <JsonLd data={faqPageJsonLd(faqMainEntity)} />
-      <JsonLd data={serviceLd} />
-      <JsonLd data={breadcrumbLd} />
+      <JsonLd encoded={encodeJsonLd(faqPageJsonLd(faqMainEntity))} />
+      <JsonLd encoded={encodeJsonLd(serviceLd)} />
+      <JsonLd encoded={encodeJsonLd(breadcrumbLd)} />
       <div>
         <LegacyModernizationHero />
         <ServiceAnswerBox
