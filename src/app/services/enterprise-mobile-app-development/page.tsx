@@ -8,12 +8,9 @@ import MobileTechnologyApproach from "@/src/components/sections/services/enterpr
 import EnterpriseMobileAdvancedIntegration from "@/src/components/sections/services/enterprise-mobile-app-development/enterprise-mobile-advanced-integration";
 import FieldServiceAppCaseStudy from "@/src/components/sections/services/enterprise-mobile-app-development/field-service-case-study";
 import HowWeBuildMobileApps from "@/src/components/sections/services/enterprise-mobile-app-development/how-we-build";
-import EnterpriseMobileScalableServices from "@/src/components/sections/services/enterprise-mobile-app-development/enterprise-mobile-scalable-services";
 import MobileDevelopmentCapabilities from "@/src/components/sections/services/enterprise-mobile-app-development/mobile-capabilities";
 import WhyChooseStellixsoftForMobile from "@/src/components/sections/services/enterprise-mobile-app-development/why-choose";
-import WhyChooseEnterpriseApplicationServices from "@/src/components/sections/services/enterprise-mobile-app-development/why-choose-enterprise-application-services";
 import WeStandBehindOurMobileApps from "@/src/components/sections/services/enterprise-mobile-app-development/stand-behind";
-import EnterpriseMobileFutureGrowth from "@/src/components/sections/services/enterprise-mobile-app-development/enterprise-mobile-future-growth";
 import CTAPilot from "@/src/components/sections/home/cta-pilot";
 import ServiceInternalLinks from "@/src/components/sections/services/service-internal-links";
 import ServiceFaqs from "@/src/components/sections/services/shared-faqs";
@@ -29,15 +26,16 @@ import { buildPageMetadata } from "@/src/lib/seo-metadata";
 const PATH = "/services/enterprise-mobile-app-development" as const;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Enterprise Mobile App Development Services",
+  title: "Enterprise Mobile App Development (iOS & Android)",
   description:
-    "Enterprise mobile app development services for iOS, Android, and cross-platform apps with secure, scalable, offline first architectures.",
+    "Build offline-first iOS & Android enterprise mobile apps connected to your ERP & CRM. Transparent pricing from $15k, 100% code ownership. Book a call.",
   path: PATH,
   keywords: [
     "Enterprise mobile app development services",
     "Enterprise application development",
-    "enterprise application services",
     "Mobile app development for enterprises",
+    "iOS Android enterprise apps",
+    "Offline-first mobile apps",
   ],
 });
 
@@ -47,7 +45,7 @@ const faqMainEntity: FaqQuestionBlock[] = [
     name: "Should we build native iOS/Android apps or use cross-platform?",
     acceptedAnswer: {
       "@type": "Answer",
-      text: "For most enterprise use cases, cross-platform frameworks like React Native or Flutter deliver native performance at 40–60% lower development cost. We recommend native only when you need deep hardware integration or platform-specific features that cross-platform can't handle.",
+      text: "Cross-platform (React Native/Flutter) lowers costs by 40-60% with near-native performance; native is recommended only for deep hardware-specific features.",
     },
   },
   {
@@ -55,7 +53,7 @@ const faqMainEntity: FaqQuestionBlock[] = [
     name: "How do you handle offline functionality for field workers?",
     acceptedAnswer: {
       "@type": "Answer",
-      text: "We implement local databases with conflict resolution and background sync. Your field teams can collect data, complete inspections, and update records without connectivity. Everything syncs automatically when they're back online.",
+      text: "Using local databases with background sync and conflict resolution so data syncs automatically once connectivity returns.",
     },
   },
   {
@@ -63,7 +61,7 @@ const faqMainEntity: FaqQuestionBlock[] = [
     name: "Can the mobile app integrate with our enterprise backend?",
     acceptedAnswer: {
       "@type": "Answer",
-      text: "Yes. We build mobile apps that connect to your existing APIs, ERPs, CRMs, and databases. We handle authentication (SSO, biometrics), real-time data sync, and push notifications to keep field teams connected to your core systems.",
+      text: "Yes, connecting to your existing APIs, ERPs, CRMs, and databases with SSO, biometrics, and push notifications.",
     },
   },
   {
@@ -71,7 +69,7 @@ const faqMainEntity: FaqQuestionBlock[] = [
     name: "How do you ensure mobile app security for enterprise use?",
     acceptedAnswer: {
       "@type": "Answer",
-      text: "We implement certificate pinning, encrypted local storage, biometric authentication, remote wipe capability, and MDM (Mobile Device Management) compatibility. All data in transit uses TLS, and sensitive data at rest is encrypted with platform-level keychain/keystore.",
+      text: "Via certificate pinning, encrypted local storage, biometric auth, remote wipe capability, and MDM/TLS compliance.",
     },
   },
   {
@@ -79,7 +77,15 @@ const faqMainEntity: FaqQuestionBlock[] = [
     name: "What about app store deployment and ongoing updates?",
     acceptedAnswer: {
       "@type": "Answer",
-      text: "We handle the complete deployment lifecycle - App Store and Google Play submission, beta testing through TestFlight/Firebase, over-the-air updates for non-native code, and automated CI/CD pipelines for consistent, rapid releases.",
+      text: "Full lifecycle management including App Store/Google Play submission, TestFlight/Firebase betas, and CI/CD pipelines.",
+    },
+  },
+  {
+    "@type": "Question",
+    name: "How much do enterprise mobile app development services cost and how long does it take?",
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: "Projects typically range from $15,000 to $40,000+ and take 8 to 16 weeks depending on custom integrations and scope.",
     },
   },
 ];
@@ -87,45 +93,51 @@ const faqMainEntity: FaqQuestionBlock[] = [
 const faqItems = [
   {
     id: "mobile-native-vs-crossplatform",
-    question:
-      "Should we build native iOS/Android apps or use cross-platform?",
+    question: "Should we build native iOS/Android apps or use cross-platform?",
     answer:
-      "For most enterprise use cases, cross-platform frameworks like React Native or Flutter deliver native performance at 40–60% lower development cost. We recommend native only when you need deep hardware integration or platform-specific features that cross-platform can't handle.",
+      "Cross-platform (React Native/Flutter) lowers costs by 40-60% with near-native performance; native is recommended only for deep hardware-specific features.",
   },
   {
     id: "mobile-offline",
     question: "How do you handle offline functionality for field workers?",
     answer:
-      "We implement local databases with conflict resolution and background sync. Your field teams can collect data, complete inspections, and update records without connectivity. Everything syncs automatically when they're back online.",
+      "Using local databases with background sync and conflict resolution so data syncs automatically once connectivity returns.",
   },
   {
     id: "mobile-backend-integration",
     question: "Can the mobile app integrate with our enterprise backend?",
     answer:
-      "Yes. We build mobile apps that connect to your existing APIs, ERPs, CRMs, and databases. We handle authentication (SSO, biometrics), real-time data sync, and push notifications to keep field teams connected to your core systems.",
+      "Yes, connecting to your existing APIs, ERPs, CRMs, and databases with SSO, biometrics, and push notifications.",
   },
   {
     id: "mobile-security",
-    question:
-      "How do you ensure mobile app security for enterprise use?",
+    question: "How do you ensure mobile app security for enterprise use?",
     answer:
-      "We implement certificate pinning, encrypted local storage, biometric authentication, remote wipe capability, and MDM (Mobile Device Management) compatibility. All data in transit uses TLS, and sensitive data at rest is encrypted with platform-level keychain/keystore.",
+      "Via certificate pinning, encrypted local storage, biometric auth, remote wipe capability, and MDM/TLS compliance.",
   },
   {
     id: "mobile-deployment",
     question: "What about app store deployment and ongoing updates?",
     answer:
-      "We handle the complete deployment lifecycle - App Store and Google Play submission, beta testing through TestFlight/Firebase, over-the-air updates for non-native code, and automated CI/CD pipelines for consistent, rapid releases.",
+      "Full lifecycle management including App Store/Google Play submission, TestFlight/Firebase betas, and CI/CD pipelines.",
+  },
+  {
+    id: "mobile-cost-timeline",
+    question:
+      "How much do enterprise mobile app development services cost and how long does it take?",
+    answer:
+      "Most standard enterprise mobile app development projects range from $15,000 to $40,000+ and take 8 to 16 weeks, depending on app complexity, ERP/CRM integrations, security compliance, and whether you choose cross-platform or native development.",
   },
 ];
 
 const serviceLd = serviceJsonLd({
-  name: "Enterprise Mobile App Development",
+  name: "Enterprise Mobile App Development Services",
   description:
-    "iOS, Android, and cross-platform enterprise mobile applications with offline-first, secure, and scalable architectures.",
+    "Custom iOS and Android enterprise mobile app development services with offline-first architecture, ERP/CRM integration, and full source code ownership.",
   path: PATH,
   serviceType: "Enterprise mobile application development",
   category: "Custom Software Development",
+  priceRange: { min: 15000, max: 100000 },
 });
 
 const breadcrumbLd = breadcrumbJsonLd([
@@ -146,31 +158,44 @@ export default function EnterpriseMobileAppDevelopmentPage() {
           heading="Enterprise mobile apps for field teams and customers"
           answer="Stellix Soft builds iOS and Android apps for staff and customers, mostly with Flutter or React Native, including offline use for field teams and connections to your ERP, CRM or APIs. A small app or MVP is typically $15,000 to $40,000 over 6 to 12 weeks; a larger platform runs $40,000 to $100,000 over 3 to 6 months."
           facts={[
-            { label: "Who it's for", value: "Logistics, field service and operations teams that need apps for drivers, technicians or customers" },
-            { label: "Typical cost", value: "About $15,000 to $40,000 for an MVP; $40,000 to $100,000 for a platform" },
-            { label: "Timeline", value: "6 to 12 weeks for an MVP; 3 to 6 months for a larger platform" },
-            { label: "Proof", value: "A logistics company's driver app, dispatch and client portal" },
+            {
+              label: "Who it's for",
+              value:
+                "Logistics, field service and operations teams that need apps for drivers, technicians or customers",
+            },
+            {
+              label: "Typical cost",
+              value:
+                "About $15,000 to $40,000 for an MVP; $40,000 to $100,000 for a platform",
+            },
+            {
+              label: "Timeline",
+              value: "6 to 12 weeks for an MVP; 3 to 6 months for a larger platform",
+            },
+            {
+              label: "Proof",
+              value: "A logistics company's driver app, dispatch and client portal",
+            },
           ]}
-          proof={{ href: "/case-studies/logistics-management-platform", label: "Read the logistics case study" }}
+          proof={{
+            href: "/case-studies/logistics-management-platform",
+            label: "Read the logistics case study",
+          }}
         />
         <div
           className="h-1 w-full shrink-0"
           style={{ backgroundColor: "var(--color-electricBlue-solid)" }}
         />
         <EnterpriseMobileEcosystems />
-        
         <MobileAppsWeSpecializeIn />
         <MobileEnterprisesAcrossIndustries />
         <MobileTechnologyApproach />
         <EnterpriseMobileAdvancedIntegration />
         <FieldServiceAppCaseStudy />
         <HowWeBuildMobileApps />
-        <EnterpriseMobileScalableServices />
         <MobileDevelopmentCapabilities />
         <WhyChooseStellixsoftForMobile />
-        <WhyChooseEnterpriseApplicationServices />
         <WeStandBehindOurMobileApps />
-        <EnterpriseMobileFutureGrowth />
         <ServiceFaqs
           title="Enterprise Mobile App Development FAQs"
           items={faqItems}

@@ -13,14 +13,15 @@ export default function EnterpriseMobileAppDevelopmentHero() {
 
       <div className="relative z-10 w-full max-w-[1300px] mx-auto px-6 py-24 text-center text-white">
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-extralight leading-tight">
-        Enterprise Mobile App Development Services for Scalable Solutions
+          Enterprise Mobile App Development Services for Scalable Solutions
         </h1>
-        <p className="mt-8 text-sm md:text-base text-white/85 max-w-2xl mx-auto leading-relaxed">
-        Our Enterprise mobile app development services are built to support complex business operations and large-scale user demands. From internal tools to customer-facing platforms, we specialize in mobile app development for enterprises that require performance, security, and seamless integration.
+        <p className="mt-8 text-sm md:text-base text-white/85 max-w-3xl mx-auto leading-relaxed">
+          Stellix Soft specializes in mobile app development for enterprises that
+          require high security, performance, and seamless integration. From field
+          workforce software to customer-facing platforms, we build custom iOS and
+          Android apps connected directly to your existing ERP, CRM, and cloud
+          systems.
         </p>
-        <p className="mt-8 text-sm md:text-base text-white/85 max-w-2xl mx-auto leading-relaxed">
-         We combine enterprise application development with mobile-first strategies to deliver scalable and future-ready applications.
-         </p>
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
           <CalendlyScheduleButton
             className="inline-flex items-center gap-2 rounded-lg px-8 py-3.5 text-base font-medium text-white transition-opacity hover:opacity-90 cursor-pointer"
