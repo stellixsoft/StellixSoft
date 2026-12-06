@@ -10,13 +10,13 @@ export const legacyFaqItems = [
     id: "downtime",
     question: "Will my business have to stop during the migration?",
     answer:
-      "No. We specialize in zero-downtime migrations. Your existing system continues to run while we build and validate the modern replacement. Traffic is migrated gradually with instant rollback capability, so your users never experience disruption.",
+      "No. Zero-downtime cutover is how we run modernization. The existing system keeps running while we build and validate the replacement, traffic moves over gradually, and every cutover has a rollback plan.",
   },
   {
     id: "performance",
     question: "What if the new system doesn't work as well as the old one?",
     answer:
-      "We run comprehensive parallel testing before any cutover. Both systems run simultaneously, and we validate behavioral parity with automated test suites. Performance benchmarks are established on the legacy system and must be met or exceeded before migration.",
+      "Both systems run side by side before any cutover. We check behavioral parity with automated tests and compare results on real workflows, and we measure the legacy system's performance first so the new one has a target to meet.",
   },
   {
     id: "processes",
@@ -28,7 +28,7 @@ export const legacyFaqItems = [
     id: "data",
     question: "What about our data? Is migration risky?",
     answer:
-      "Data migration is carefully planned with validation at every step. We use checksums, row counts, and business rule verification to ensure 100% data integrity. Full backups and rollback plans are always in place before any data is moved.",
+      "Data migration is planned and rehearsed before cutover. We verify it with row counts, checksums and business rule checks, and full backups and a rollback plan are in place before any production data moves.",
   },
   {
     id: "cost",

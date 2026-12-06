@@ -412,6 +412,7 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 | 2026-12-06 | /services/legacy-modernization | Cost and timeline table, risks table, before/after case-study table, 3 new FAQs; FAQ schema shares the visible FAQ list (phase 2 task 3). Title and meta unchanged |
 | 2026-12-06 | docs/ai-visibility-log.md | First AI panel run (Google AI Mode 20/20; ChatGPT and Gemini subset) |
 | 2026-12-06 | /services/legacy-modernization | Removed the unbacked "we credit your account" downtime promise (owner approved); zero-downtime commitment now describes the side-by-side run and rollback plan |
+| 2026-12-06 | /services/legacy-modernization | Carried over from closed PRs #22 and #23: "VB.NET to .NET 8: the short answer" section, Service schema price range ($15k–$100k), integrations risk row, softer downtime/parity/data FAQs (no "100% data integrity" or "instant rollback"), extra keywords. Title and meta still frozen until Dec 22 |
 
 ## Weekly pass log
 
