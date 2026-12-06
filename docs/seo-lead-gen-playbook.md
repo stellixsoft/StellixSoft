@@ -154,13 +154,14 @@ Ranked by expected impact on qualified leads.
 
 ---
 
-### Phase 2 status (updated Nov 29, 2026, started early)
+### Phase 2 status (updated Dec 6, 2026)
 
 | # | Status |
 |---|---|
 | 1 | Done (PR #20, Nov 23): /services/rfid-software-development. |
-| 2 | In review (PR, Nov 29): /services/private-ai-deployment. Answer box, six things we build, four-step process, private vs connected AI, the Fortune 500 under-NDA block, six FAQs, and Service (pilot $10k–$15k Offer), FAQ and breadcrumb schema. Linked from the header, footer, services grid, AI integration page, sitemap, llms.txt and the knowledge base. **Owner, please check the claims:** no certification, BAA or audit report is claimed; pricing is the knowledge-base pilot range and "a few weeks to about three months"; hardware is "sized separately", with no number. |
-| 3 | Partly done: /services/dotnet-migration added in PR #20; /services/legacy-modernization itself not yet rebuilt. |
+| 2 | Done (PR #8, merged): /services/private-ai-deployment. Answer box, six things we build, four-step process, private vs connected AI, the Fortune 500 under-NDA block, six FAQs, and Service (pilot $10k–$15k Offer), FAQ and breadcrumb schema. Linked from the header, footer, services grid, AI integration page, sitemap, llms.txt and the knowledge base. **Owner, please check the claims:** no certification, BAA or audit report is claimed; pricing is the knowledge-base pilot range and "a few weeks to about three months"; hardware is "sized separately", with no number. |
+| 3 | Done in the Dec 6 weekly PR: /services/legacy-modernization now has a "VB.NET to .NET 8 migration: cost and timeline" table (free assessment, $10k–$15k pilot, $15k–$40k first slice, $40k–$100k program, $100k+ portfolio, all from the knowledge base), a risks table, a before/after table from the published enterprise portal case study, and 3 new FAQs (cost, VB.NET to .NET 8, rewrite vs slices). FAQ schema now reads from the same list as the visible FAQs (8 questions). Title unchanged. /services/dotnet-migration was added in PR #20. |
+| 4 | Next: answer box, price ranges, numbered process, 6–8 FAQs and schema on enterprise-development, mobile, dedicated team and AI integration (answer boxes on mobile and dedicated team already shipped in PR #16). |
 
 ## 4. Phase 3, days 61–90 (Jan 1 – Jan 30): get mentioned off-site and scale what converts
 
@@ -408,6 +409,8 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 | 2026-11-29 | IndexNow (all blog posts, any page) | Key file at /3a14a79093aaf5edd5f4791095ea92f6.txt; admin blog create, update and delete ping IndexNow for the post and /blog (production only); `npm run indexnow -- <paths>` or `--sitemap` for static pages after a deploy. Not the Google Indexing API |
 | 2026-11-29 | /services/private-ai-deployment | New service page (lead offer 3) with FAQ, Service and breadcrumb schema; added to header, footer, services grid, sitemap, llms.txt, knowledge base and the AI integration page's internal links |
 | 2026-11-29 | Hero video | Phones and skipped connections show a 23 KB still frame instead of a black box; native loop fallback if the crossfade partner isn't buffered; section backgrounds recompressed (background-url.webp 1.1 MB → 157 KB, cta-background.webp 277 → 230 KB) |
+| 2026-12-06 | /services/legacy-modernization | Cost and timeline table, risks table, before/after case-study table, 3 new FAQs; FAQ schema shares the visible FAQ list (phase 2 task 3). Title and meta unchanged |
+| 2026-12-06 | docs/ai-visibility-log.md | First AI panel run (Google AI Mode 20/20; ChatGPT and Gemini subset) |
 
 ## Weekly pass log
 
@@ -458,3 +461,13 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 - **Also shipped (PR #16):** answer boxes on /pricing, mobile, dedicated team and staff augmentation.
 - **Also shipped (PR #8):** phase 2 task 2, the private AI deployment page, plus a still frame for the hero on phones. Static page titles (/about from Nov 30; /services, /contact, /pricing from Dec 1) are the first job of the Dec 6 pass.
 - **AI visibility panel:** due Dec 6 (first Sunday of the month).
+
+### Dec 6, 2026 (day 36, phase 2)
+
+- **Health:** home, /contact, /pricing, the service pages (legacy, .NET migration, RFID, private AI, IoT, AI integration services), /blog and the newest post ("Field Service App Development Cost Breakdown in 2026", Dec 2) return 200. robots.txt (only /api/ and /admin disallowed), sitemap.xml (94 URLs, 50 posts) and llms.txt are served. /services/ai-integration is a 404; the real page is /services/ai-integration-services and nothing on the site links to the short URL. Live /pricing shows "50+ experts" (checked in Chrome).
+- **Search Console (Nov 7–Dec 4):** 22 clicks (23 last week), 7,340 impressions (6,620), CTR 0.3%, position 31.5. Home 19 clicks from 200 impressions at 7.5; /tools 1 click from 153 at 8.2; /contact 1 from 39. /blog/azure-devops-vs-github-actions-enterprise 0 from 2,995 at 9.1 (junk "X vs github actions" queries). Non-brand service pages are off page one: healthcare-and-medtech 521 at 74, iot-software 460 at 65, enterprise-development 427 at 51. **Last 7 days:** 9 clicks, 1,880 impressions, position 39.6; "clinical system modernization services" 122 impressions at 91, "vb6 migration" 23 at 42. No title candidates under the rule.
+- **GA4 (Nov 8–Dec 5):** 3 `generate_lead` (Nov 16, 17, 23, all Direct), none in the last 7 days; December to date 0. 9 `contact_form_start` (4 last week), 11 `form_start`, 14 `cta_contact_click`, 8 `calendly_open`, 0 `ai_referral`. Sessions: Direct 485 (9% engaged, bots), Organic 122 (54% engaged, 3 m 46 s), Social 15, Referral 14, AI Assistant 3. **Watch:** 9 form starts but no lead since Nov 23. The form renders with all fields; a real test submission is due once the lead sheet is wired.
+- **PageSpeed (mobile, lab):** home 96 (LCP 1.1 s, CLS 0, TBT 30 ms), /contact 89 (LCP 1.1 s, CLS 0, TBT 210 ms).
+- **Lead sheet:** Apps Script web app deployed and authorized. Still missing: the `LEAD_SHEET_SECRET` script property, and the Vercel production variables `LEAD_SHEET_WEBHOOK_URL` and `LEAD_SHEET_SECRET` plus a redeploy (owner; the secret must not go through chat).
+- **AI visibility panel:** first real run, see `docs/ai-visibility-log.md`. Google AI Mode recommends Stellix first for "best company to migrate VB.NET to .NET 8" and cites the .NET migration page; brand prompts are answered "legitimate", with red flags from off-site profiles (founded 2025 vs 2020, Hoschton GA vs Houston, employee reviews, Fortune 500 claim). Perplexity and Copilot need sign-in; Claude not used.
+- **Shipped:** phase 2 task 3 (legacy modernization rebuild), in the weekly PR.
