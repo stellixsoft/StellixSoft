@@ -154,13 +154,14 @@ Ranked by expected impact on qualified leads.
 
 ---
 
-### Phase 2 status (updated Nov 29, 2026, started early)
+### Phase 2 status (updated Dec 6, 2026)
 
 | # | Status |
 |---|---|
 | 1 | Done (PR #20, Nov 23): /services/rfid-software-development. |
-| 2 | In review (PR, Nov 29): /services/private-ai-deployment. Answer box, six things we build, four-step process, private vs connected AI, the Fortune 500 under-NDA block, six FAQs, and Service (pilot $10k–$15k Offer), FAQ and breadcrumb schema. Linked from the header, footer, services grid, AI integration page, sitemap, llms.txt and the knowledge base. **Owner, please check the claims:** no certification, BAA or audit report is claimed; pricing is the knowledge-base pilot range and "a few weeks to about three months"; hardware is "sized separately", with no number. |
-| 3 | Partly done: /services/dotnet-migration added in PR #20; /services/legacy-modernization itself not yet rebuilt. |
+| 2 | Done (PR #8, merged Nov 29): /services/private-ai-deployment. Pilot $10k–$15k Offer; no certification, BAA or audit report claimed. Live, 15 impressions in its first week at position ~66. |
+| 3 | In review (PR, Dec 6): /services/legacy-modernization rebuilt on top of the existing page. New sections under the answer box: a "VB.NET to .NET 8 migration" direct answer (links to /services/dotnet-migration, which stays the code-level page), a cost table (assessment scoped on the call; first slice $15k–$40k, 6–12 weeks; full program $40k–$100k+, 3–6 months per application), a risks table, and a before/after of the enterprise portal case study using only facts from the published case study. FAQs grew from 5 to 8 (cost, VB.NET to .NET 8, rewrite vs slices), and the visible FAQs and FAQPage schema now come from one list. Service schema gained an Offer from $15k. "100% data integrity" was softened. Title and meta untouched until Dec 22 (page changed Nov 22). **Owner, please check:** the "Stand behind" block promises to "credit your account" for unplanned downtime; that guarantee isn't in the knowledge base, so confirm it or let Claude remove it. |
+| 4 | Partly done: answer boxes on enterprise development (Nov 9), AI integration (Nov 22), mobile and dedicated team (PR #16, Nov 29). Still to do on those pages: numbered process, 6–8 buyer FAQs and Breadcrumb schema where missing. Next Claude task. |
 
 ## 4. Phase 3, days 61–90 (Jan 1 – Jan 30): get mentioned off-site and scale what converts
 
@@ -408,6 +409,7 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 | 2026-11-29 | IndexNow (all blog posts, any page) | Key file at /3a14a79093aaf5edd5f4791095ea92f6.txt; admin blog create, update and delete ping IndexNow for the post and /blog (production only); `npm run indexnow -- <paths>` or `--sitemap` for static pages after a deploy. Not the Google Indexing API |
 | 2026-11-29 | /services/private-ai-deployment | New service page (lead offer 3) with FAQ, Service and breadcrumb schema; added to header, footer, services grid, sitemap, llms.txt, knowledge base and the AI integration page's internal links |
 | 2026-11-29 | Hero video | Phones and skipped connections show a 23 KB still frame instead of a black box; native loop fallback if the crossfade partner isn't buffered; section backgrounds recompressed (background-url.webp 1.1 MB → 157 KB, cta-background.webp 277 → 230 KB) |
+| 2026-12-06 | /services/legacy-modernization | VB.NET to .NET 8 direct answer, cost table, risks table, before/after case study, 8 FAQs (one source for page and schema), Service Offer from $15k. Title and meta unchanged |
 
 ## Weekly pass log
 
@@ -458,3 +460,13 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 - **Also shipped (PR #16):** answer boxes on /pricing, mobile, dedicated team and staff augmentation.
 - **Also shipped (PR #8):** phase 2 task 2, the private AI deployment page, plus a still frame for the hero on phones. Static page titles (/about from Nov 30; /services, /contact, /pricing from Dec 1) are the first job of the Dec 6 pass.
 - **AI visibility panel:** due Dec 6 (first Sunday of the month).
+
+### Dec 6, 2026 (day 36, phase 2)
+
+- **Leads (GA4):** not pulled. Property 500359903 is still permission-denied for the analytics connector, and no browser session was available. Leads this week and month to date are unknown; the last known count was 3 for November (target 3–5).
+- **Search Console, 28 days to Dec 3:** 22 clicks and 7,172 impressions (CTR 0.3%, position 31.0), against 37 clicks and 3,849 impressions in the 28 days before. **Last 7 days (Nov 27–Dec 3):** 5 clicks and 1,804 impressions, against 3 and 1,607.
+- **Query groups:** brand ("stellix soft", "stellix soft llc", "stellixsoft") gave 4 of the 22 clicks; the homepage got 18. Lead offers got no clicks: /services/enterprise-development 474 impressions at position 51, /services/iot-software 464 at 65, /services/legacy-modernization 166 at 70 ("legacy system modernization solutions", "custom legacy modernization services" at 80–90), /services/rfid-software-development 94 at 47, /tools/rfid-roi-calculator 147 at 36, /services/private-ai-deployment 15 at 66. Informational: the Azure DevOps vs GitHub Actions post 2,971 impressions at position 9.1, still 0 clicks two weeks after its new title (Nov 23).
+- **Title candidates:** /about (82 impressions, position 7.6), /services (71, 5.2) and /pricing (41, 3.8) qualify on the numbers, but every query is "stellix soft". They are brand sitelinks under the homepage, which takes the click, so a rewrite would not add qualified clicks. /pricing also changed Nov 29. No rewrite this week. /tools (153 at 8.2) has 1 click, from off-topic "experimentation software" queries.
+- **Blog title proposal (owner, in the blog admin; not before Dec 23):** if the Azure DevOps post still has 0 clicks by then, try "Azure DevOps vs GitHub (2026): Which Should Enterprises Use?" to match the "azure devops vs github" query (105 impressions) rather than the junk "X vs github actions" queries.
+- **AI visibility panel:** due today but not run. It needs ChatGPT, Perplexity, Gemini, Copilot and AI Mode in a browser, and none was connected. Moved to the next pass with a browser, logged in `docs/ai-visibility-log.md` once run.
+- **Shipped:** phase 2 task 3 (legacy modernization rebuild), in the weekly PR.
