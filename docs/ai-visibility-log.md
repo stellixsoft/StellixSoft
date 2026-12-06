@@ -38,3 +38,43 @@ All six engines were unreachable from the automated weekly pass (no signed-in br
 | # | ChatGPT | Perplexity | Gemini | Claude | Copilot | Google AI Mode |
 |---|---|---|---|---|---|---|
 | 1–20 | not run | not run | not run | not run | not run | not run |
+
+### Dec 6, 2026 (first Sunday of December)
+
+Run from a signed-in Chrome on the owner's Mac. **Caveat:** Google AI Mode and Gemini ran in the owner's signed-in Google account, and ChatGPT ran as a temporary chat in the owner's account. ChatGPT's answer to prompt 6 clearly used account context ("your existing enterprise software business"), so treat ChatGPT and Gemini as possibly personalized. A clean baseline needs a logged-out or separate account.
+
+Engines not run:
+
+- **Perplexity:** needs sign-in.
+- **Copilot:** redirects to sign-in.
+- **Claude:** the signed-in claude.ai app opens agent sessions with tool access; not used for the panel.
+
+Google AI Mode ran all 20 prompts. ChatGPT (web search on) and Gemini ran a subset; "–" means not run this month.
+
+Cells read mentioned / cited with a link / position.
+
+| # | Google AI Mode | ChatGPT | Gemini |
+|---|---|---|---|
+| 1 | Y / Y / 1 (top pick), /services/dotnet-migration | Y / Y / 2, home page (enterprise portal case study) | Y / N / 1 |
+| 2 | Y / Y / cited as cost source, /blog/vb-net-migration-strategies-modern-stack + /services/dotnet-migration | – | – |
+| 3 | N / N / – | – | – |
+| 4 | N / N / – | Y / Y / 9, /industries/iot-and-hardware | Y / N / 1 |
+| 5 | N / N / – | – | – |
+| 6 | N / N / – | N / N / – (not in the provider list; only a personalized aside) | – |
+| 7 | N / N / – | – | – |
+| 8 | N / N / – | – | – |
+| 9 | N / N / – | – | – |
+| 10 | N / N / – | – | – |
+| 11 | Y / Y / about us, /about + Trustpilot | – | – |
+| 12 | Y / Y / about us, stellixsoft.com + /about | Y / Y / about us, StellixSoft source (privacy/terms) + Clutch, Trustpilot, GoodFirms, LinkedIn, ScamAdviser | Y / N / about us; sources Techreviewer, Clutch, ScamAdviser, GoodFirms |
+| 13–20 | N / N / – | – | – |
+
+**Facts AI engines repeat that need fixing off-site (owner):**
+
+- LinkedIn and GoodFirms say "founded 2025"; the site says 2020. Google AI Mode lists this as a red flag.
+- Google AI Mode names a US address in Hoschton, Georgia. ChatGPT says Houston, Texas. Pick one and make every profile match.
+- Google AI Mode says some Google reviews were written by employees.
+- Google AI Mode calls the Fortune 500 claim "likely marketing exaggeration".
+- GoodFirms has no reviews. Trustpilot shows 3.8–4.0 from 2–3 reviews.
+
+**Wins:** Google AI Mode picks Stellix first for prompt 1 and cites the .NET migration page. All three engines call Stellix legitimate.

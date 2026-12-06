@@ -1,39 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { legacyFaqItems as faqItems } from "./faq-items";
 
-const faqItems = [
-  {
-    id: "timeline",
-    question: "How long does a typical modernization project take?",
-    answer:
-      "Timeline depends on the complexity and size of the legacy system. A focused migration of a single application typically takes 3-6 months. Larger enterprise portfolios use a phased approach over 6-18 months, with each phase delivering working software.",
-  },
-  {
-    id: "downtime",
-    question: "Will my business have to stop during the migration?",
-    answer:
-      "No. We specialize in zero-downtime migrations. Your existing system continues to run while we build and validate the modern replacement. Traffic is migrated gradually with instant rollback capability, so your users never experience disruption.",
-  },
-  {
-    id: "performance",
-    question: "What if the new system doesn't work as well as the old one?",
-    answer:
-      "We run comprehensive parallel testing before any cutover. Both systems run simultaneously, and we validate behavioral parity with automated test suites. Performance benchmarks are established on the legacy system and must be met or exceeded before migration.",
-  },
-  {
-    id: "processes",
-    question: "Do we need to change our business processes?",
-    answer:
-      "Not necessarily. We can modernize the technology while preserving your existing business logic and workflows. However, modernization is also an opportunity to optimize processes if desired - we'll advise on what makes sense.",
-  },
-  {
-    id: "data",
-    question: "What about our data? Is migration risky?",
-    answer:
-      "Data migration is carefully planned with validation at every step. We use checksums, row counts, and business rule verification to ensure 100% data integrity. Full backups and rollback plans are always in place before any data is moved.",
-  },
-];
+
 
 export default function FAQs() {
   const [openId, setOpenId] = useState<string | null>(null);

@@ -16,6 +16,8 @@ import StandBehind from "@/src/components/sections/services/legacy-modernization
 import AfterModernization from "@/src/components/sections/services/legacy-modernization/after-modernization";
 import Testimonial from "@/src/components/sections/industries/logistics-and-supply-chain/testimonial";
 import FAQs from "@/src/components/sections/services/legacy-modernization/faqs";
+import { legacyFaqItems } from "@/src/components/sections/services/legacy-modernization/faq-items";
+import LegacyCostTimelineRisks from "@/src/components/sections/services/legacy-modernization/cost-timeline-risks";
 import CTAPilot from "@/src/components/sections/home/cta-pilot";
 import ServiceInternalLinks from "@/src/components/sections/services/service-internal-links";
 import { JsonLd, encodeJsonLd } from "@/src/components/seo/json-ld";
@@ -41,48 +43,11 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-const faqMainEntity: FaqQuestionBlock[] = [
-  {
-    "@type": "Question",
-    name: "How long does a typical modernization project take?",
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: "Timeline depends on the complexity and size of the legacy system. A focused migration of a single application typically takes 3-6 months. Larger enterprise portfolios use a phased approach over 6-18 months.",
-    },
-  },
-  {
-    "@type": "Question",
-    name: "Will my business have to stop during the migration?",
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: "No. We specialize in zero-downtime migrations. Your existing system continues to run while we build and validate the modern replacement. Traffic is migrated gradually with instant rollback capability.",
-    },
-  },
-  {
-    "@type": "Question",
-    name: "What if the new system doesn't work as well as the old one?",
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: "We run comprehensive parallel testing before any cutover. Both systems run simultaneously, and we validate behavioral parity with automated test suites before migrating any production traffic.",
-    },
-  },
-  {
-    "@type": "Question",
-    name: "Do we need to change our business processes?",
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: "Not necessarily. We can modernize the technology while preserving your existing business logic and workflows. However, modernization is also an opportunity to optimize processes if desired.",
-    },
-  },
-  {
-    "@type": "Question",
-    name: "What about our data? Is migration risky?",
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: "Data migration is carefully planned with validation at every step. We use checksums, row counts, and business rule verification to ensure 100% data integrity. Backups and rollback plans are always in place.",
-    },
-  },
-];
+const faqMainEntity: FaqQuestionBlock[] = legacyFaqItems.map((item) => ({
+  "@type": "Question",
+  name: item.question,
+  acceptedAnswer: { "@type": "Answer", text: item.answer },
+}));
 
 const serviceLd = serviceJsonLd({
   name: "Legacy Software Modernization",
@@ -122,6 +87,7 @@ export default function LegacyModernizationPage() {
           className="h-1 w-full shrink-0"
           style={{ backgroundColor: "var(--color-electricBlue-solid)" }}
         />
+        <LegacyCostTimelineRisks />
         <YourLegacy />
         <LegacyApplicationRealCostSection />
         <Modernization />
