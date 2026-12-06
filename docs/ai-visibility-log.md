@@ -38,3 +38,12 @@ All six engines were unreachable from the automated weekly pass (no signed-in br
 | # | ChatGPT | Perplexity | Gemini | Claude | Copilot | Google AI Mode |
 |---|---|---|---|---|---|---|
 | 1–20 | not run | not run | not run | not run | not run | not run |
+
+### Dec 6, 2026: not run
+
+No signed-in ChatGPT, Perplexity, Gemini, Copilot or Google AI Mode session was available to the scheduled pass, so nothing was recorded. The baseline is still open. Running the 20 prompts by hand (about 30 minutes) and pasting the answers here would give the first data point.
+
+| # | ChatGPT | Perplexity | Gemini | Claude | Copilot | Google AI Mode |
+|---|---|---|---|---|---|---|
+| 1–20 | not run | not run | not run | not run | not run | not run |
+

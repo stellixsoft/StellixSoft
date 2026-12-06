@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import ContentSection from "@/src/components/sections/services/shared/content-section";
 import LegacyModernizationHero from "@/src/components/sections/services/legacy-modernization/hero";
 import ServiceAnswerBox from "@/src/components/sections/services/service-answer-box";
 import YourLegacy from "@/src/components/sections/services/legacy-modernization/your-legacy";
@@ -30,18 +32,28 @@ import { buildPageMetadata } from "@/src/lib/seo-metadata";
 const PATH = "/services/legacy-modernization" as const;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Legacy Modernization Services: Zero Downtime",
+  title: "Legacy Application Modernization Services & Solutions",
   description:
-    "Modernize legacy applications without disrupting operations: .NET migrations, cloud upgrades, and application modernization by Stellix Soft.",
+    "Legacy application modernization with zero downtime: VB.NET, .NET Framework and Classic ASP to modern .NET and cloud. First slice from about $15k; 3 to 6 months per app.",
   path: PATH,
   keywords: [
     "Legacy modernization services",
     "Legacy software modernization",
     "Application modernization services",
+    "Legacy application modernization services",
+    "Legacy system modernization solutions",
   ],
 });
 
 const faqMainEntity: FaqQuestionBlock[] = [
+  {
+    "@type": "Question",
+    name: "How much does legacy application modernization cost?",
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: "A first production slice is typically $15,000 to $40,000. Modernizing a single application is commonly $40,000 to $100,000 over 3 to 6 months, and larger portfolios start from about $100,000, delivered in phases. The team prices your actual system after a short assessment.",
+    },
+  },
   {
     "@type": "Question",
     name: "How long does a typical modernization project take?",
@@ -91,6 +103,11 @@ const serviceLd = serviceJsonLd({
   path: PATH,
   serviceType: "Legacy application modernization and cloud migration",
   category: "Custom Software Development",
+  priceRange: {
+    min: 15000,
+    max: 100000,
+    description: "Typical first slice $15,000 to $40,000; a single application $40,000 to $100,000; larger portfolios from about $100,000.",
+  },
 });
 
 const breadcrumbLd = breadcrumbJsonLd([
@@ -122,6 +139,55 @@ export default function LegacyModernizationPage() {
           className="h-1 w-full shrink-0"
           style={{ backgroundColor: "var(--color-electricBlue-solid)" }}
         />
+        <ContentSection heading="What legacy modernization costs">
+          <p>
+            These are typical published ranges. The team prices your actual system after a short
+            assessment, and every phase ends with working software in production.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="min-w-[640px]">
+              <thead>
+                <tr>
+                  <th>Stage</th>
+                  <th>What you get</th>
+                  <th>Typical cost</th>
+                  <th>Typical time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Free online assessment</td>
+                  <td>A first read on risk, effort and approach for your .NET system</td>
+                  <td>Free</td>
+                  <td>Self-serve, online</td>
+                </tr>
+                <tr>
+                  <td>First production slice</td>
+                  <td>Code assessment, the new foundation and one workflow live beside the old system</td>
+                  <td>About $15,000 to $40,000</td>
+                  <td>About 6 to 12 weeks</td>
+                </tr>
+                <tr>
+                  <td>Single application</td>
+                  <td>The remaining modules moved in slices, validated, then cutover and retirement</td>
+                  <td>About $40,000 to $100,000</td>
+                  <td>3 to 6 months</td>
+                </tr>
+                <tr>
+                  <td>Portfolio or enterprise system</td>
+                  <td>Several applications or a large platform, modernized in phases</td>
+                  <td>From about $100,000</td>
+                  <td>6 to 18 months, in phases</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Start with the <Link href="/tools/dotnet-modernization-assessment">free .NET modernization assessment</Link>,
+            see the <Link href="/services/dotnet-migration">VB.NET and .NET Framework to .NET 8 migration</Link> page, or
+            read the <Link href="/case-studies/enterprise-portal-modernization">enterprise portal modernization case study</Link>.
+          </p>
+        </ContentSection>
         <YourLegacy />
         <LegacyApplicationRealCostSection />
         <Modernization />

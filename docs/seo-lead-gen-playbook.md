@@ -154,13 +154,13 @@ Ranked by expected impact on qualified leads.
 
 ---
 
-### Phase 2 status (updated Nov 29, 2026, started early)
+### Phase 2 status (updated Dec 6, 2026)
 
 | # | Status |
 |---|---|
 | 1 | Done (PR #20, Nov 23): /services/rfid-software-development. |
 | 2 | In review (PR, Nov 29): /services/private-ai-deployment. Answer box, six things we build, four-step process, private vs connected AI, the Fortune 500 under-NDA block, six FAQs, and Service (pilot $10k–$15k Offer), FAQ and breadcrumb schema. Linked from the header, footer, services grid, AI integration page, sitemap, llms.txt and the knowledge base. **Owner, please check the claims:** no certification, BAA or audit report is claimed; pricing is the knowledge-base pilot range and "a few weeks to about three months"; hardware is "sized separately", with no number. |
-| 3 | Partly done: /services/dotnet-migration added in PR #20; /services/legacy-modernization itself not yet rebuilt. |
+| 3 | Mostly done: /services/dotnet-migration added in PR #20. /services/legacy-modernization now has the answer box (PR #16) and, in the Dec 6 PR, a cost and timeline table (free assessment, first slice, single application, portfolio), a cost FAQ, a Service Offer price range, and a title aimed at its real queries ("legacy application/system modernization services/solutions", position 60–90). Still to do: a risks section and a before/after block from the portal case study. |
 
 ## 4. Phase 3, days 61–90 (Jan 1 – Jan 30): get mentioned off-site and scale what converts
 
@@ -408,6 +408,7 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 | 2026-11-29 | IndexNow (all blog posts, any page) | Key file at /3a14a79093aaf5edd5f4791095ea92f6.txt; admin blog create, update and delete ping IndexNow for the post and /blog (production only); `npm run indexnow -- <paths>` or `--sitemap` for static pages after a deploy. Not the Google Indexing API |
 | 2026-11-29 | /services/private-ai-deployment | New service page (lead offer 3) with FAQ, Service and breadcrumb schema; added to header, footer, services grid, sitemap, llms.txt, knowledge base and the AI integration page's internal links |
 | 2026-11-29 | Hero video | Phones and skipped connections show a 23 KB still frame instead of a black box; native loop fallback if the crossfade partner isn't buffered; section backgrounds recompressed (background-url.webp 1.1 MB → 157 KB, cta-background.webp 277 → 230 KB) |
+| 2026-12-06 | /services/legacy-modernization | Title "Legacy Application Modernization Services & Solutions" (was "Legacy Modernization Services: Zero Downtime"); meta with zero downtime and the first-slice price; cost and timeline table under the answer box; cost FAQ (visible and FAQPage); Service Offer $15k–$100k |
 
 ## Weekly pass log
 
@@ -458,3 +459,13 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 - **Also shipped (PR #16):** answer boxes on /pricing, mobile, dedicated team and staff augmentation.
 - **Also shipped (PR #8):** phase 2 task 2, the private AI deployment page, plus a still frame for the hero on phones. Static page titles (/about from Nov 30; /services, /contact, /pricing from Dec 1) are the first job of the Dec 6 pass.
 - **AI visibility panel:** due Dec 6 (first Sunday of the month).
+
+### Dec 6, 2026 (day 36, phase 2)
+
+- **Data:** GA4 property 500359903 still returns a permission error from the connector, so leads, CTA events and the bot filter weren't checked this pass. Search Console works.
+- **GSC, last 7 days (Nov 27–Dec 3 vs Nov 20–26):** 5 clicks vs 3, and 1,804 impressions vs 1,607 (+12%). Average position about 39.
+- **GSC, last 28 days (Nov 6–Dec 3 vs Oct 9–Nov 5):** 22 clicks vs 37, and 7,172 impressions vs 3,849 (+86%). Brand queries brought 4 of the 22 clicks, so non-brand was about 18. The homepage took 18 of the 22.
+- **Title candidates (page one, 30+ impressions, 0 clicks):** none worth changing. /about (82 impressions, position 7.6) only shows for "stellix soft" brand searches, where the homepage takes the click. /tools (153, position 8.2) shows for "experimentation software no engineering resources", which aren't buyers. /blog/azure-devops-vs-github-actions-enterprise (2,971, position 9.1) is still "X vs github actions" junk queries.
+- **Ranking watch:** /services/legacy-modernization gets 70–80 impressions a week at position 60–90 for "legacy system/application modernization solutions/services". /services/rfid-software-development grew to 72 impressions a week (position 49) and /services/dotnet-migration to 19 (position 34).
+- **Shipped:** phase 2 task 3 on the legacy modernization page: new title, cost and timeline table, cost FAQ, Service Offer price range (Dec 6 PR).
+- **AI visibility panel:** due today, not run. The six engines need signed-in browser sessions, and none were available to this pass. Logged as "not run" in docs/ai-visibility-log.md.

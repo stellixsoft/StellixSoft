@@ -4,6 +4,12 @@ import { useState } from "react";
 
 const faqItems = [
   {
+    id: "cost",
+    question: "How much does legacy application modernization cost?",
+    answer:
+      "A first production slice is typically $15,000 to $40,000. Modernizing a single application is commonly $40,000 to $100,000 over 3 to 6 months, and larger portfolios start from about $100,000, delivered in phases. The team prices your actual system after a short assessment.",
+  },
+  {
     id: "timeline",
     question: "How long does a typical modernization project take?",
     answer:
