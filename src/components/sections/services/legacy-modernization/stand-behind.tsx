@@ -2,7 +2,7 @@ const commitments = [
   {
     title: "Zero Downtime Commitment",
     description:
-      "If your business experiences unplanned downtime during our migration, we credit your account.",
+      "Old and new systems run side by side, and every cutover has a rollback plan, so your users keep working while we migrate.",
   },
   {
     title: "Rollback Guarantee",

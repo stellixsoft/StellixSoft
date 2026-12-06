@@ -40,6 +40,9 @@ export const metadata: Metadata = buildPageMetadata({
     "Legacy modernization services",
     "Legacy software modernization",
     "Application modernization services",
+    "Legacy application modernization services",
+    "Legacy system modernization solutions",
+    "VB.NET to .NET 8 migration",
   ],
 });
 
@@ -56,6 +59,11 @@ const serviceLd = serviceJsonLd({
   path: PATH,
   serviceType: "Legacy application modernization and cloud migration",
   category: "Custom Software Development",
+  priceRange: {
+    min: 15000,
+    max: 100000,
+    description: "Typical first slice $15,000 to $40,000; a single application $40,000 to $100,000; larger portfolios from about $100,000.",
+  },
 });
 
 const breadcrumbLd = breadcrumbJsonLd([

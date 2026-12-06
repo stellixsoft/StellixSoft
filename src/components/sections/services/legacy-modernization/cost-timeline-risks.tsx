@@ -9,7 +9,17 @@ import ContentSection from "@/src/components/sections/services/shared/content-se
 export default function LegacyCostTimelineRisks() {
   return (
     <>
-      <ContentSection heading="VB.NET to .NET 8 migration: cost and timeline" id="cost">
+      <ContentSection heading="VB.NET to .NET 8 migration: the short answer" id="vbnet-dotnet8">
+        <p>
+          Yes, a VB.NET or .NET Framework application can move to .NET 8 or later without stopping the
+          business. Business logic and class libraries usually port to modern .NET, in C# or VB.NET.
+          WebForms or WinForms screens, COM components and WCF services do not convert automatically;
+          they are rebuilt, often as a React or Next.js front end over a modern .NET API. We do it one
+          workflow at a time, with the old application running until each new piece is proven.
+        </p>
+      </ContentSection>
+
+      <ContentSection heading="VB.NET to .NET 8 migration: cost and timeline" tone="gray" id="cost">
         <p>
           Most of our modernization work moves VB.NET, VB6, WebForms and .NET Framework systems to
           .NET 8 or later. These are typical ranges, not quotes. The team prices your actual code
@@ -67,7 +77,7 @@ export default function LegacyCostTimelineRisks() {
         </p>
       </ContentSection>
 
-      <ContentSection heading="Risks in a legacy migration, and how we handle them" tone="gray" id="risks">
+      <ContentSection heading="Risks in a legacy migration, and how we handle them" id="risks">
         <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
           <table>
             <thead>
@@ -90,8 +100,12 @@ export default function LegacyCostTimelineRisks() {
                 <td>Kept in place at first, then moved into the application slice by slice with parity tests.</td>
               </tr>
               <tr>
+                <td>Integrations with other systems</td>
+                <td>Mapped in the assessment; each one gets a contract test so the old and new systems call it the same way.</td>
+              </tr>
+              <tr>
                 <td>Data loss or drift during cutover</td>
-                <td>Replication, row counts, checksums and business-rule checks, with a rollback plan for every cutover.</td>
+                <td>Rehearsed on a copy first, then verified with row counts, checksums and business-rule checks, with a rollback plan for every cutover.</td>
               </tr>
               <tr>
                 <td>Downtime for users</td>
@@ -106,7 +120,7 @@ export default function LegacyCostTimelineRisks() {
         </div>
       </ContentSection>
 
-      <ContentSection heading="Before and after: a VB.NET enterprise portal" id="before-after">
+      <ContentSection heading="Before and after: a VB.NET enterprise portal" tone="gray" id="before-after">
         <p>
           A global hardware manufacturer ran its customer portal on a legacy VB.NET monolith. We moved
           it onto .NET, React, SignalR, SQL Server and AWS while their teams kept using it every day.
