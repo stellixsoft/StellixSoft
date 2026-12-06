@@ -411,6 +411,7 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 | 2026-11-29 | Hero video | Phones and skipped connections show a 23 KB still frame instead of a black box; native loop fallback if the crossfade partner isn't buffered; section backgrounds recompressed (background-url.webp 1.1 MB → 157 KB, cta-background.webp 277 → 230 KB) |
 | 2026-12-06 | /services/legacy-modernization | Cost and timeline table, risks table, before/after case-study table, 3 new FAQs; FAQ schema shares the visible FAQ list (phase 2 task 3). Title and meta unchanged |
 | 2026-12-06 | docs/ai-visibility-log.md | First AI panel run (Google AI Mode 20/20; ChatGPT and Gemini subset) |
+| 2026-12-06 | /services/legacy-modernization | Removed the unbacked "we credit your account" downtime promise (owner approved); zero-downtime commitment now describes the side-by-side run and rollback plan |
 
 ## Weekly pass log
 
