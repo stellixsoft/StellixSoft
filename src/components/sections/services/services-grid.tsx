@@ -1,9 +1,5 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { useMemo } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 const services = [
   {
@@ -136,34 +132,12 @@ const services = [
   },
 ];
 
+/**
+ * All service cards on one server-rendered page. The grid used to paginate 9 per page
+ * with JavaScript buttons, so services 10–16 (e-commerce, Salesforce, blockchain, …)
+ * had no crawlable link from the services hub.
+ */
 export default function ServicesGrid() {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const cardsPerPage = 9;
-  const totalPages = Math.ceil(services.length / cardsPerPage);
-  const rawPage = Number(searchParams.get("page") ?? "1");
-  const currentPage = Number.isFinite(rawPage)
-    ? Math.min(Math.max(rawPage, 1), totalPages)
-    : 1;
-
-  const goToPage = (page: number) => {
-    const clamped = Math.min(Math.max(page, 1), totalPages);
-    const params = new URLSearchParams(searchParams.toString());
-    if (clamped === 1) {
-      params.delete("page");
-    } else {
-      params.set("page", String(clamped));
-    }
-    const query = params.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
-  };
-
-  const currentServices = useMemo(() => {
-    const start = (currentPage - 1) * cardsPerPage;
-    return services.slice(start, start + cardsPerPage);
-  }, [currentPage]);
-
   return (
     <section className="py-16 md:py-24 px-6 bg-white" style={{
       backgroundImage: "url('/assets/images/background-url.webp')",
@@ -186,7 +160,7 @@ export default function ServicesGrid() {
                 Focused Expertise for Complex Sectors
               </h2>
               <p className="text-xs md:text-sm uppercase tracking-wider text-[var(--color-neutralGray)] leading-relaxed text-center mb-3 md:mb-5">
-                We don't try to serve everyone. We specialize in industries where our enterprise software expertise delivers the most value.
+                We don&apos;t try to serve everyone. We specialize in industries where our enterprise software expertise delivers the most value.
               </p>
             </div>
           </div>
@@ -194,9 +168,9 @@ export default function ServicesGrid() {
 
         {/* Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
-          {currentServices.map((service, index) => (
+          {services.map((service) => (
             <Link
-              key={`${service.title}-${index}-${currentPage}`}
+              key={service.href}
               href={service.href}
               className="group relative block rounded-[24px] border border-slate-200/80 bg-white/95 p-6 md:p-7 shadow-[0_10px_30px_rgba(2,6,23,0.06)] hover:shadow-[0_22px_55px_rgba(2,6,23,0.12)] hover:-translate-y-1 transition-all duration-300 overflow-hidden cursor-pointer"
             >
@@ -250,50 +224,6 @@ export default function ServicesGrid() {
             </Link>
           ))}
         </div>
-
-        {totalPages > 1 && (
-          <div className="mt-10 md:mt-12 flex items-center justify-center gap-2">
-            <button
-              type="button"
-              onClick={() => goToPage(currentPage - 1)}
-              disabled={currentPage === 1}
-              className="px-3 py-2 rounded-lg border border-slate-200 text-sm text-slate-600 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-50 transition-colors cursor-pointer"
-            >
-              Prev
-            </button>
-
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-              <button
-                key={page}
-                type="button"
-                onClick={() => goToPage(page)}
-                className={`min-w-9 h-9 rounded-lg text-sm font-medium transition-colors ${currentPage === page
-                  ? "text-white"
-                  : "text-slate-600 border border-slate-200 hover:bg-slate-50"
-                  } cursor-pointer`}
-                style={
-                  currentPage === page
-                    ? {
-                      background:
-                        "linear-gradient(135deg, var(--color-surfaceBlue) 0%, var(--color-electricBlue-solid) 100%)",
-                    }
-                    : undefined
-                }
-              >
-                {page}
-              </button>
-            ))}
-
-            <button
-              type="button"
-              onClick={() => goToPage(currentPage + 1)}
-              disabled={currentPage === totalPages}
-              className="px-3 py-2 rounded-lg border border-slate-200 text-sm text-slate-600 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-50 transition-colors cursor-pointer"
-            >
-              Next
-            </button>
-          </div>
-        )}
       </div>
     </section>
   );

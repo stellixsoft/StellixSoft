@@ -250,6 +250,7 @@ Titles live in Firestore. Edit them in the blog admin, once a month at most.
 Other quick fixes:
 
 - **Sitemap:** 89 URLs, 0 errors. No action needed.
+- **Page indexing (checked Dec 7, report dated Nov 30):** 76 indexed, 508 not. The 427 404s and most of the 68 "Crawled, currently not indexed" are old WordPress and `/detail/…` junk from the September spike: leave them to drop (middleware answers 410). The 7 redirects (trailing slashes, /about-us, /project/zerobyte…) and 4 canonical alternates (UTM and `?plan=` URLs) are expected. Real pages in "Crawled, currently not indexed": 20 blog posts, /services/salesforce-development, /services/blockchain-and-cryptography, /services/e-commerce-development and /case-studies/logistics-management-platform. Fixed Dec 7: the three services were on page 2 of a JavaScript-paginated grid (now one server-rendered page); the root loading screen made every page's first HTML a spinner (removed); every post now links 4 related posts; fenced code blocks render properly; the three ~200-word posts (Terraform, React/Next.js, maintenance) got real content. Re-check the report in 2–3 weeks; don't use "Validate fix" on the 404 row.
 - **Google Business Profile:** see phase 1, task 8.
 - **Page speed:** see phase 1, task 12.
 - **Forms:** the contact form works, and lead tracking was added on Oct 31.

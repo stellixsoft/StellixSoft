@@ -9,6 +9,7 @@ export function markdownToEditorHtml(content: string): string {
   let inList: "ul" | "ol" | null = null;
   let paragraph: string[] = [];
   let tableRows: string[][] = [];
+  let fence: string[] | null = null;
 
   const flushTable = () => {
     if (tableRows.length === 0) return;
@@ -38,6 +39,24 @@ export function markdownToEditorHtml(content: string): string {
   for (const rawLine of lines) {
     const line = rawLine.trimEnd();
     const trimmedLine = line.trim();
+
+    // Fenced code blocks: keep line breaks and indentation, escape everything inside.
+    if (trimmedLine.startsWith("```")) {
+      if (fence) {
+        html.push(`<pre><code>${escapeHtml(dedent(fence).join("\n"))}</code></pre>`);
+        fence = null;
+      } else {
+        flushParagraph();
+        closeList();
+        flushTable();
+        fence = [];
+      }
+      continue;
+    }
+    if (fence) {
+      fence.push(line);
+      continue;
+    }
 
     // Pipe tables: "| a | b |" rows; the "| --- | --- |" separator row is skipped.
     if (trimmedLine.startsWith("|") && trimmedLine.endsWith("|")) {
@@ -115,11 +134,38 @@ export function markdownToEditorHtml(content: string): string {
     paragraph.push(trimmedLine);
   }
 
+  if (fence) html.push(`<pre><code>${escapeHtml(dedent(fence).join("\n"))}</code></pre>`);
   flushTable();
   flushParagraph();
   closeList();
 
   return html.join("") || "<p></p>";
+}
+
+function escapeHtml(text: string): string {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+/** Strip the indentation shared by every non-empty line (template literals are indented). */
+function dedent(lines: string[]): string[] {
+  const indents = lines.filter((l) => l.trim()).map((l) => l.match(/^\s*/)![0].length);
+  const min = indents.length ? Math.min(...indents) : 0;
+  return lines.map((l) => l.slice(min));
+}
+
+/**
+ * Posts imported into the CMS before fenced code was supported were stored as
+ * `<p>``<code>…</code>``</p>`, which shows stray backticks and collapses the block onto
+ * one line. Turn those back into real code blocks; directory trees get their line
+ * breaks back before each branch character.
+ */
+function repairCollapsedCodeBlocks(html: string): string {
+  return html.replace(/<p>``<code>([\s\S]*?)<\/code>``<\/p>/g, (_m, code: string) => {
+    const body = /[├└]/.test(code)
+      ? code.trim().replace(/(?<![│\s])\s+(?=(?:│\s+)*[├└])/g, "\n")
+      : code.trim();
+    return `<pre><code>${body}</code></pre>`;
+  });
 }
 
 function inlineFormat(text: string): string {
@@ -159,7 +205,7 @@ export function renderBlogContentHtml(
   contentFormat?: "html" | "markdown",
 ): string {
   if (contentFormat === "html" || looksLikeHtml(content)) {
-    return content;
+    return repairCollapsedCodeBlocks(content);
   }
   return markdownToEditorHtml(content);
 }

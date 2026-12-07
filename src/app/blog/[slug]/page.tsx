@@ -11,6 +11,7 @@ import {
 import { renderBlogContentHtml } from "@/src/lib/blog-content";
 import BlogPostHero from "@/src/components/sections/blog/blog-post-hero";
 import BlogPostSidebar from "@/src/components/sections/blog/blog-post-sidebar";
+import BlogRelatedPosts from "@/src/components/sections/blog/blog-related-posts";
 import CTAPilot from "@/src/components/sections/home/cta-pilot";
 import { blogPostingJsonLd, faqPageJsonLd } from "@/src/lib/schema";
 import { getBlogSeoEnhancement } from "@/src/data/blog-seo-enhancements";
@@ -143,6 +144,8 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
 
             <BlogServiceCta category={post.category} />
+
+            <BlogRelatedPosts current={post} posts={allPosts} />
 
             {post.slug === "ai-integration-enterprise-software-practical-guide" ? (
               <p className="mt-8 text-sm leading-relaxed text-slate-700">
