@@ -374,8 +374,164 @@ ${IOT_LINKS}`,
     ],
   },
 
+  "terraform-infrastructure-as-code-enterprise": {
+    updatedAt: "2026-12-07",
+    quickAnswer: `**Short answer:** keep Terraform state remote and locked per environment, split code into small reusable modules with pinned versions, and let a CI pipeline run every plan and apply. Humans review plans in pull requests; nobody applies from a laptop.`,
+    extraSections: `## State: the part that breaks first
+
+Terraform state is the record of what Terraform believes exists. In a team it has to live in a remote backend (S3 with DynamoDB locking, Azure Storage, GCS or Terraform Cloud), never in Git and never on a laptop.
+
+- **One state per environment and per component.** A single state for "all of production" means every change locks everything and every plan takes minutes. Split by environment (dev, staging, prod) and by layer (network, data, compute, apps).
+- **Turn on locking and versioning.** Locking stops two applies from corrupting state; bucket versioning lets you roll state back after a bad apply.
+- **Restrict who can read state.** State files contain secrets in plain text, such as database passwords and generated keys. Treat the bucket like a secrets store.
+- **Share outputs, not state.** Let one layer read another through a remote state data source or, better, through values published to SSM Parameter Store or a similar store, so teams do not depend on each other's internals.
+
+## Modules that teams can actually reuse
+
+| Practice | Why it matters |
+| --- | --- |
+| Small modules with one job (VPC, database, service) | Easier to review, test and version |
+| Pinned module and provider versions | A provider upgrade never lands by surprise |
+| A private module registry or tagged Git refs | Teams consume released versions, not main |
+| Sensible defaults, few required inputs | New services get secure settings without extra work |
+| A README and an example per module | People reuse what they can understand in five minutes |
+
+Avoid "god modules" that take forty variables and build an entire environment. They become impossible to change without breaking someone.
+
+## The pipeline: plan in review, apply from CI
+
+1. A pull request triggers \`terraform fmt\`, \`validate\`, a linter such as tflint and a policy check such as Checkov, OPA or Sentinel.
+2. CI runs \`terraform plan\` and posts the plan to the pull request, so reviewers see the real change, not only the code diff.
+3. After approval and merge, CI applies the saved plan with a role that only the pipeline can assume.
+4. Production applies need a second approval, and destructive changes (anything that destroys or replaces a database) fail the pipeline unless explicitly allowed.
+
+## Drift, secrets and cost
+
+- **Detect drift on a schedule.** A nightly plan with no expected changes tells you when someone edited resources in the console.
+- **Keep secrets out of variables files.** Pull them at apply time from AWS Secrets Manager, Azure Key Vault or Vault, and mark outputs as sensitive.
+- **Tag everything from a shared locals block.** Owner, environment, cost centre and service tags make cloud bills readable. Pair this with [AWS cost optimization](/blog/aws-infrastructure-cost-optimization-enterprise) reviews.
+- **Plan for imports.** Most enterprises start with hand-built resources. Import them gradually with \`import\` blocks, one layer at a time, rather than rebuilding.
+
+## Where Terraform fits in the delivery pipeline
+
+Terraform builds the platform; your application pipeline deploys onto it. See [CI/CD pipeline best practices](/blog/ci-cd-pipeline-enterprise-best-practices) and [Docker and Kubernetes deployment](/blog/docker-kubernetes-enterprise-deployment) for the application side. If you want a team to set this up or take over an existing estate, our [DevOps and cloud services](/services/devops-and-cloud-services) cover infrastructure as code, pipelines and cloud cost reviews.`,
+    faqs: [
+      {
+        question: "Should we use Terraform workspaces for environments?",
+        answer:
+          "Workspaces work for identical short-lived copies, but most enterprises are better served by a separate directory and state per environment, because environments differ in size, accounts and approval rules.",
+      },
+      {
+        question: "Monorepo or one repository per module?",
+        answer:
+          "A monorepo with clear folders per environment and layer is easiest for most teams. Move a module to its own repository only when several teams consume it and need versioned releases.",
+      },
+    ],
+  },
+
+  "react-nextjs-enterprise-frontend-architecture": {
+    updatedAt: "2026-12-07",
+    quickAnswer: `**Short answer:** organise the code by feature, keep components on the server by default, use a data-fetching cache for client data instead of a global store, and enforce the rules with TypeScript strict mode, lint rules and CI. Most enterprise frontend problems are consistency problems, not framework problems.`,
+    extraSections: `## Rendering strategy per route
+
+The App Router lets each route choose how it renders. Decide this on purpose instead of letting it happen by accident.
+
+| Route type | Good default | Why |
+| --- | --- | --- |
+| Marketing and documentation pages | Static, revalidated on a timer or on publish | Fast, cheap and fully crawlable |
+| Logged-in dashboards | Server-rendered per request, with streaming for slow widgets | Fresh data, small client bundle |
+| Highly interactive tools (editors, maps, builders) | Client components loaded with dynamic import | Heavy code only loads where it is used |
+| Reports and exports | Server actions or route handlers | Keeps credentials and heavy queries on the server |
+
+A common mistake is a root-level loading screen that wraps every page. It hides the real content behind a spinner in the first HTML response, which hurts both perceived speed and search crawling. Put loading states next to the slow component instead.
+
+## Boundaries between teams
+
+When several teams work in one frontend, the architecture is mostly about boundaries:
+
+- **Feature folders own their routes, components, hooks and API calls.** Cross-feature imports go through a small public index file, enforced by a lint rule such as eslint-plugin-boundaries.
+- **A shared design system lives in its own package** with versioned releases, Storybook documentation and visual regression tests.
+- **API contracts are typed end to end.** Generate types from OpenAPI or GraphQL schemas so a backend change fails the frontend build instead of production.
+- **Micro-frontends are a last resort.** They solve organisational problems (independent deploys for many teams) at a real cost in bundle size and consistency. A well-structured monorepo with Turborepo or Nx covers most companies.
+
+## Authentication, permissions and multi-tenancy
+
+Enterprise apps usually need SSO (SAML or OIDC through Entra ID, Okta or Auth0), role-based access and sometimes per-tenant branding.
+
+- Check permissions on the server, in middleware or server components, never only by hiding buttons.
+- Keep the session in an HTTP-only cookie, not local storage.
+- Resolve the tenant once per request (from the subdomain or the user's organisation) and pass it down, so no query runs without a tenant filter.
+
+## Performance budgets that survive growth
+
+1. Set a JavaScript budget per route and fail CI when a pull request exceeds it.
+2. Track Core Web Vitals from real users, not only Lighthouse in CI.
+3. Audit third-party scripts quarterly; analytics and chat widgets are often the largest cost.
+4. Use next/image and next/font so images and fonts do not shift the layout.
+
+For deeper tuning see [Next.js performance optimization](/blog/nextjs-performance-optimization-enterprise). If the frontend is part of a larger rebuild, our [enterprise software development services](/services/enterprise-development) team designs and builds the frontend and the APIs behind it.`,
+    faqs: [
+      {
+        question: "Do enterprise Next.js apps still need Redux?",
+        answer:
+          "Usually not. Server components and a data cache such as React Query or SWR handle server data; a small store like Zustand covers shared UI state. Redux still fits apps with complex client-side workflows and existing Redux expertise.",
+      },
+      {
+        question: "Is the App Router ready for large enterprise apps?",
+        answer:
+          "Yes. It is the default for new Next.js projects. Teams moving from the Pages Router can migrate route by route, because both routers can run in the same application.",
+      },
+    ],
+  },
+
   "software-maintenance-support-best-practices": {
-    extraSections: `## Looking for a maintenance partner?
+    updatedAt: "2026-12-07",
+    quickAnswer: `**Short answer:** good software maintenance is planned, not reactive. Agree what counts as an incident and how fast each severity is handled, keep dependencies and runtimes current on a schedule, monitor the system so you hear about problems before users do, and budget a fixed share of hours for small improvements.`,
+    extraSections: `## The four kinds of maintenance
+
+| Type | What it covers | Typical share of effort |
+| --- | --- | --- |
+| Corrective | Fixing bugs and incidents | Should shrink over time |
+| Adaptive | Keeping up with new OS, browser, API and runtime versions | Steady, predictable |
+| Perfective | Small improvements users ask for | Where most business value comes from |
+| Preventive | Refactoring, dependency upgrades, test coverage, documentation | Skipped most often, regretted most often |
+
+A system that only gets corrective maintenance gets more expensive every year. Reserve hours every month for preventive work.
+
+## Severity levels and response targets
+
+Write down severities before the first incident, not during it.
+
+- **Severity 1:** the system is down or data is at risk. Someone responds immediately and works until it is resolved or worked around.
+- **Severity 2:** a major feature is broken with no workaround. Response the same business day.
+- **Severity 3:** a problem with a workaround. Handled in the next planned batch.
+- **Severity 4:** cosmetic issues and questions. Logged and scheduled.
+
+Agree who can declare a Severity 1, how they reach the on-call engineer, and what counts as resolved.
+
+## Keep the stack current
+
+Most painful rewrites start as skipped upgrades. A simple rhythm prevents them:
+
+1. Patch security advisories within days, using automated alerts such as Dependabot or Renovate.
+2. Update minor dependency versions monthly in one batch with a full test run.
+3. Plan major framework and runtime upgrades (for example .NET, Node.js, PHP or database versions) before their end-of-support date, not after.
+4. Keep a short register of each system's runtime versions and end-of-support dates.
+
+If a system is already several major versions behind, maintenance turns into modernization. Our [legacy modernization services](/services/legacy-modernization) and [.NET migration services](/services/dotnet-migration) cover that case.
+
+## Monitoring and runbooks
+
+- Uptime checks on key pages and APIs, with alerts to a shared channel, not one person's inbox.
+- Error tracking (Sentry, Application Insights or similar) with alerts on new error types.
+- Backups that are restored in a test at least quarterly; an untested backup is a hope.
+- A runbook per system: how to deploy, roll back, restart services and rotate credentials. It is what makes a handover to a new team possible.
+
+## Taking over a system another team built
+
+The first month is discovery: get access to code, hosting, DNS, third-party accounts and backups; run the build from scratch; document how it deploys; and list known risks. Only then start changing things. See [choosing the right development partner](/blog/choosing-right-software-development-partner) for questions to ask before you hand a system over.
+
+## Looking for a maintenance partner?
 
 Our [enterprise software maintenance services](/services/maintenance-support) start at $1,500 a month with 10 hours, with plans for 25 and 50+ hours and takeover of systems another team built.`,
   },
