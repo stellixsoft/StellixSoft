@@ -1,3 +1,4 @@
+import { CalendlyNextAvailableSlot } from "@/src/components/calendly-next-available-slot";
 import CalendlyScheduleButton from "@/src/components/calendly-schedule-button";
 import type { CaseStudyContent } from "./types";
 
@@ -102,7 +103,7 @@ export default function CaseStudyFacing({ data }: Props) {
                 </p>
                 <p className="mt-3 flex items-center gap-2 text-sm text-[var(--color-deepSpace)]">
                   <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden />
-                  {data.nextSlotLabel}
+                  Next Available Slot: <CalendlyNextAvailableSlot />
                 </p>
               </div>
               <div className="sm:text-right">
@@ -125,7 +126,7 @@ export default function CaseStudyFacing({ data }: Props) {
                 </p>
                 <p className="mt-4 flex items-center gap-2 text-sm text-[var(--color-deepSpace)]">
                   <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden />
-                  {data.nextSlotLabel}
+                  Next Available Slot: <CalendlyNextAvailableSlot />
                 </p>
               </article>
 

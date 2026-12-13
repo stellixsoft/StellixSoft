@@ -154,14 +154,15 @@ Ranked by expected impact on qualified leads.
 
 ---
 
-### Phase 2 status (updated Dec 6, 2026)
+### Phase 2 status (updated Dec 13, 2026)
 
 | # | Status |
 |---|---|
 | 1 | Done (PR #20, Nov 23): /services/rfid-software-development. |
 | 2 | Done (PR #8, merged): /services/private-ai-deployment. Answer box, six things we build, four-step process, private vs connected AI, the Fortune 500 under-NDA block, six FAQs, and Service (pilot $10k–$15k Offer), FAQ and breadcrumb schema. Linked from the header, footer, services grid, AI integration page, sitemap, llms.txt and the knowledge base. **Owner, please check the claims:** no certification, BAA or audit report is claimed; pricing is the knowledge-base pilot range and "a few weeks to about three months"; hardware is "sized separately", with no number. |
 | 3 | Done in the Dec 6 weekly PR: /services/legacy-modernization now has a "VB.NET to .NET 8 migration: cost and timeline" table (free assessment, $10k–$15k pilot, $15k–$40k first slice, $40k–$100k program, $100k+ portfolio, all from the knowledge base), a risks table, a before/after table from the published enterprise portal case study, and 3 new FAQs (cost, VB.NET to .NET 8, rewrite vs slices). FAQ schema now reads from the same list as the visible FAQs (8 questions). Title unchanged. /services/dotnet-migration was added in PR #20. |
-| 4 | Next: answer box, price ranges, numbered process, 6–8 FAQs and schema on enterprise-development, mobile, dedicated team and AI integration (answer boxes on mobile and dedicated team already shipped in PR #16). |
+| 4 | Done (Dec 13 weekly PR). All four pages now have an answer box, a numbered process, Service + FAQ + breadcrumb schema and 6–7 FAQs. Dec 13 added: 2 FAQs (cost, stack) and a monthly Service price range ($4k–$24k) on the dedicated team page; 2 FAQs (cost, private deployment) and a pilot price range (from $10k) on AI integration. Enterprise development (7 FAQs) and mobile (6 FAQs) already met the bar. |
+| 5 | Next: gate the .NET modernization assessment PDF behind email with `lead_magnet_signup` tracking. |
 
 ## 4. Phase 3, days 61–90 (Jan 1 – Jan 30): get mentioned off-site and scale what converts
 
@@ -414,6 +415,10 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 | 2026-12-06 | docs/ai-visibility-log.md | First AI panel run (Google AI Mode 20/20; ChatGPT and Gemini subset) |
 | 2026-12-06 | /services/legacy-modernization | Removed the unbacked "we credit your account" downtime promise (owner approved); zero-downtime commitment now describes the side-by-side run and rollback plan |
 | 2026-12-06 | /services/legacy-modernization | Carried over from closed PRs #22 and #23: "VB.NET to .NET 8: the short answer" section, Service schema price range ($15k–$100k), integrations risk row, softer downtime/parity/data FAQs (no "100% data integrity" or "instant rollback"), extra keywords. Title and meta still frozen until Dec 22 |
+| 2026-12-13 | /services/hire-dedicated-development-team | 2 FAQs (cost, stack) in the visible list and FAQ schema; Service price range $4k–$24k a month |
+| 2026-12-13 | /services/ai-integration-services | 2 FAQs (cost, private deployment); Service price range from $10k (pilot) |
+| 2026-12-13 | Home and /pricing comparison tables | Effective hourly $25-40/hr → $25-35/hr to match the pricing page, llms.txt and the knowledge base |
+| 2026-12-13 | 5 case studies | Hardcoded "Next Available Slot: Feb 5th" replaced with the live Calendly next-slot label used on the home CTA |
 
 ## Weekly pass log
 
@@ -474,3 +479,11 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 - **Lead sheet:** Apps Script web app deployed and authorized. Still missing: the `LEAD_SHEET_SECRET` script property, and the Vercel production variables `LEAD_SHEET_WEBHOOK_URL` and `LEAD_SHEET_SECRET` plus a redeploy (owner; the secret must not go through chat).
 - **AI visibility panel:** first real run, see `docs/ai-visibility-log.md`. Google AI Mode recommends Stellix first for "best company to migrate VB.NET to .NET 8" and cites the .NET migration page; brand prompts are answered "legitimate", with red flags from off-site profiles (founded 2025 vs 2020, Hoschton GA vs Houston, employee reviews, Fortune 500 claim). Perplexity and Copilot need sign-in; Claude not used.
 - **Shipped:** phase 2 task 3 (legacy modernization rebuild), in the weekly PR.
+
+### Dec 13, 2026 (day 43, phase 2)
+
+- **Health:** home, /contact, /pricing, the .NET migration, RFID, private AI and legacy modernization pages, /blog and the 3 newest posts (field-service-app-development-cost, migrate-azure-devops-to-github, shadow-ai-sovereign-offline-llms) return 200. robots.txt (only /api/ and /admin disallowed), sitemap.xml (96 URLs, 51 posts) and llms.txt are served. The legacy page no longer shows "credit your account" and has the VB.NET to .NET 8 short answer (PR #25 is live).
+- **Search Console, GA4 and PageSpeed:** not pulled. The owner's Chrome was offline when the pass ran, and there is no Search Console or GA4 connector for stellixsoft.com. Leads this week and December to date are unknown from here; the last known figure was 0 in December as of Dec 5.
+- **Fixed:** the home and pricing comparison tables said $25-40/hr while the pricing page, llms.txt and the knowledge base say $25 to $35 an hour; the case studies showed a hardcoded "Next Available Slot: Feb 5th".
+- **Shipped:** phase 2 task 4 (service page FAQs and price ranges), in the weekly PR.
+- **AI visibility panel:** not due (next run Jan 3).

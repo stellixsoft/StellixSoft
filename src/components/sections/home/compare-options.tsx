@@ -7,7 +7,7 @@ const comparisonData = [
   },
   {
     feature: "Hourly Cost",
-    stellixsoft: { value: "$25-40/hr", type: "text" },
+    stellixsoft: { value: "$25-35/hr", type: "text" },
     typicalAgency: "$50-100/hr",
     inHouse: "$80-150/hr",
   },
