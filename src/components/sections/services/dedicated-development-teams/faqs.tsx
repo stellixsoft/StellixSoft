@@ -33,6 +33,18 @@ const faqItems = [
     answer:
       "Yes. You can add or reduce capacity with typically 2 weeks notice. Many clients start small and then scale once they see fit and results.",
   },
+  {
+    id: "cost",
+    question: "How much does a dedicated development team cost?",
+    answer:
+      "Typical published shapes are about $4,000 to $5,600 a month for one dedicated developer (around $25 to $35 an hour), about $11,000 to $15,000 a month for three, and about $17,000 to $24,000 a month for five or more. The team confirms the actual price once the roles and seniority are agreed.",
+  },
+  {
+    id: "stack",
+    question: "Which technologies do your developers cover?",
+    answer:
+      ".NET and SQL Server, Node.js, React, Next.js, Angular and TypeScript (including MERN and MEAN), Flutter and React Native for mobile, and AWS, Azure and Google Cloud with Docker, Kubernetes and CI/CD. Tell us your stack and we propose people who already work in it.",
+  },
 ];
 
 export default function DedicatedDevelopmentTeamsFAQs() {

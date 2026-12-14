@@ -1,3 +1,4 @@
+import { CalendlyNextAvailableSlot } from "@/src/components/calendly-next-available-slot";
 import CalendlyScheduleButton from "@/src/components/calendly-schedule-button";
 
 const whatYouGet = [
@@ -109,7 +110,7 @@ export default function EnterprisePortalFacingSimilarChallenges() {
                 className="h-2 w-2 rounded-full bg-emerald-500"
                 aria-hidden
               />
-              Next Available Slot: Feb 5th
+              Next Available Slot: <CalendlyNextAvailableSlot />
             </p>
           </article>
 

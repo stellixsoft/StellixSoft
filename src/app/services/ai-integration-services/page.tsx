@@ -77,6 +77,22 @@ const faqMainEntity: FaqQuestionBlock[] = [
       text: "We define success metrics upfront - time saved, error reduction, revenue impact, or cost avoidance. Every engagement includes baseline measurement before implementation and ongoing tracking after deployment so you can see concrete results.",
     },
   },
+  {
+    "@type": "Question",
+    name: "How much does an AI integration cost?",
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: "A pilot to test fit is often discussed around $10,000 to $15,000. A focused integration of one workflow usually runs from a few weeks to about three months. These are planning ranges, not a quote: the team prices your actual workflow, data and security requirements after a short discovery call.",
+    },
+  },
+  {
+    "@type": "Question",
+    name: "Can the AI run inside our own network instead of a public API?",
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: "Yes. When data cannot leave your network, we deploy models on your own servers or in a private cloud you control, with no calls to a public AI API. See our private AI deployment service for how that works.",
+    },
+  },
 ];
 
 const faqItems = faqMainEntity.map((q, i) => ({
@@ -92,6 +108,10 @@ const serviceLd = serviceJsonLd({
   path: PATH,
   serviceType: "Enterprise AI integration and intelligent automation",
   category: "Custom Software Development",
+  priceRange: {
+    min: 10000,
+    description: "A pilot to test fit is often around $10,000 to $15,000; larger integrations are priced after discovery.",
+  },
 });
 
 const breadcrumbLd = breadcrumbJsonLd([

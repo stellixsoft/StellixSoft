@@ -1,5 +1,5 @@
 const rows = [
-  { feature: "Effective Hourly", stellix: "$25-40/hr", agency: "$100-200/hr", inHouse: "$75-95/hr" },
+  { feature: "Effective Hourly", stellix: "$25-35/hr", agency: "$100-200/hr", inHouse: "$75-95/hr" },
   { feature: "Monthly / Developer", stellix: "$4k - 5.6k", agency: "$16k - 32k", inHouse: "$12k - 15k" },
   { feature: "Time to Start", stellix: "2 weeks", agency: "2-4 weeks", inHouse: "3-6 months" },
   { feature: "Timezone", stellix: "US Aligned", agency: "US Based", inHouse: "US Based" },
