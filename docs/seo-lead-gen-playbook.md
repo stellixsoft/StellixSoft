@@ -154,7 +154,7 @@ Ranked by expected impact on qualified leads.
 
 ---
 
-### Phase 2 status (updated Dec 13, 2026)
+### Phase 2 status (updated Dec 20, 2026)
 
 | # | Status |
 |---|---|
@@ -162,7 +162,8 @@ Ranked by expected impact on qualified leads.
 | 2 | Done (PR #8, merged): /services/private-ai-deployment. Answer box, six things we build, four-step process, private vs connected AI, the Fortune 500 under-NDA block, six FAQs, and Service (pilot $10k–$15k Offer), FAQ and breadcrumb schema. Linked from the header, footer, services grid, AI integration page, sitemap, llms.txt and the knowledge base. **Owner, please check the claims:** no certification, BAA or audit report is claimed; pricing is the knowledge-base pilot range and "a few weeks to about three months"; hardware is "sized separately", with no number. |
 | 3 | Done in the Dec 6 weekly PR: /services/legacy-modernization now has a "VB.NET to .NET 8 migration: cost and timeline" table (free assessment, $10k–$15k pilot, $15k–$40k first slice, $40k–$100k program, $100k+ portfolio, all from the knowledge base), a risks table, a before/after table from the published enterprise portal case study, and 3 new FAQs (cost, VB.NET to .NET 8, rewrite vs slices). FAQ schema now reads from the same list as the visible FAQs (8 questions). Title unchanged. /services/dotnet-migration was added in PR #20. |
 | 4 | Done (Dec 13 weekly PR). All four pages now have an answer box, a numbered process, Service + FAQ + breadcrumb schema and 6–7 FAQs. Dec 13 added: 2 FAQs (cost, stack) and a monthly Service price range ($4k–$24k) on the dedicated team page; 2 FAQs (cost, private deployment) and a pilot price range (from $10k) on AI integration. Enterprise development (7 FAQs) and mobile (6 FAQs) already met the bar. |
-| 5 | Next: gate the .NET modernization assessment PDF behind email with `lead_magnet_signup` tracking. |
+| 5 | Done (Dec 20 weekly PR). /tools/dotnet-modernization-assessment keeps the on-screen summary free; the full report (download, print/PDF) now unlocks after "Email me the report". The server rebuilds the report from validated answers, emails it to the visitor, notifies the team, adds a "Lead magnet" row to the lead sheet, and the page fires `lead_magnet_signup` (tool, magnet). If sending fails, the download unlocks anyway. **Owner:** mark `lead_magnet_signup` as a GA4 key event. |
+| 6 | Next: the same gate for the RFID ROI calculator report. |
 
 ## 4. Phase 3, days 61–90 (Jan 1 – Jan 30): get mentioned off-site and scale what converts
 
@@ -419,6 +420,8 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 | 2026-12-13 | /services/ai-integration-services | 2 FAQs (cost, private deployment); Service price range from $10k (pilot) |
 | 2026-12-13 | Home and /pricing comparison tables | Effective hourly $25-40/hr → $25-35/hr to match the pricing page, llms.txt and the knowledge base |
 | 2026-12-13 | 5 case studies | Hardcoded "Next Available Slot: Feb 5th" replaced with the live Calendly next-slot label used on the home CTA |
+| 2026-12-20 | /tools/dotnet-modernization-assessment | Full report gated behind email (lead magnet 1), `lead_magnet_signup` event |
+| 2026-12-20 | Contact form screening | Paid-feature magazines, contact-list sellers and investor pitches now tagged "[Not a lead]" and no longer fire `generate_lead` |
 
 ## Weekly pass log
 
@@ -487,3 +490,13 @@ AI answers lean on third-party sources more than on the company's own site. Prio
 - **Fixed:** the home and pricing comparison tables said $25-40/hr while the pricing page, llms.txt and the knowledge base say $25 to $35 an hour; the case studies showed a hardcoded "Next Available Slot: Feb 5th".
 - **Shipped:** phase 2 task 4 (service page FAQs and price ranges), in the weekly PR.
 - **AI visibility panel:** not due (next run Jan 3).
+
+### Dec 20, 2026 (day 50, phase 2)
+
+- **Health:** key pages, robots.txt, sitemap.xml and llms.txt were fine on Dec 13; no new errors this week.
+- **Search Console (Nov 21–Dec 18):** 18 clicks (22 last pass), 7,030 impressions, CTR 0.3%, position 34.9. Home 15 clicks from 175 impressions. /blog/vb-net-migration-strategies-modern-stack is up to 930 impressions and 1 click. /services/legacy-modernization 351 impressions, 0 clicks. **Last 7 days:** 3 clicks, 1,890 impressions, position 31.7; non-brand queries include "software development partner" 69, "enterprise headless commerce" 56, "iot software development services" 49, "vb6 modernisation" 43, "vb6 migration" 32, "vb.net migration" 25. No title candidates under the rule.
+- **GA4 (Nov 22–Dec 19):** 4 `generate_lead` (3 in December, all India; 1 Philippines in November), 13 `contact_form_start`, 15 `form_start`, 20 `cta_contact_click`, 5 `calendly_open`, 1 `business_card_whatsapp`, 0 `ai_referral`.
+- **Qualified leads:** 0 in December. The contact form inbox shows 12 submissions since Nov 30. The screening tagged 8 as not a lead (job seekers, vendors). The 4 that came through as "hire" were all pitches: two CIO Times paid-feature offers, a contact-list seller and a family-office investor. The screening now catches those patterns.
+- **PageSpeed (mobile, lab):** home 97 (LCP 1.1 s, CLS 0.011, TBT 190 ms), /contact 99 (LCP 1.1 s, CLS 0.003, TBT 100 ms).
+- **Shipped:** phase 2 task 5 (.NET assessment report behind email) and the screening update, in the weekly PR.
+- **Known issue:** `tests/tools/lead-action.test.ts` fails on main as well as on this branch (not caused by this PR).

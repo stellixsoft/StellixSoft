@@ -20,6 +20,10 @@ test("vendor pitches are flagged as solicitations", () => {
     "We offer SEO services and high quality backlinks at affordable prices.",
     "Our agency specializes in white label development. Partnership opportunity!",
     "We are a digital marketing agency. Our rates start at $10/hr.",
+    "Your company has been selected for our January edition of Top AI Companies, with a one-time participation fee.",
+    "We'd love to showcase your solutions through dedicated editorial coverage in our magazine.",
+    "We provide a list of CTOs and IT Directors. Would you like to see a sample?",
+    "My family office is interested in backing custom software development companies. Who should I talk to?",
   ]) {
     assert.equal(screenEnquiry({ ...base, enquiryType: "project", text }).verdict, "solicitation", text);
   }

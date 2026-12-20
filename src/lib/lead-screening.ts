@@ -51,6 +51,15 @@ const PITCH_PATTERNS: RegExp[] = [
   /\b(unsubscribe|opt[- ]out|reply (stop|no))\b/i,
   /\b(our|my) (rates|pricing|packages) (start|starts|are) (at|from)\b/i,
   /\b(crypto|forex|bitcoin|casino|betting|loan offer)\b/i,
+  // Paid-feature magazines ("selected for our January edition ... participation fee").
+  /\b(participation|listing|publication|sponsorship|nomination) fee\b/i,
+  /\b(been|was|were) (selected|chosen|shortlisted|nominated) (for|as) (our|the|a)\b/i,
+  /\beditorial (coverage|feature)\b/i,
+  // Contact-list and data sellers.
+  /\bwe (provide|offer|sell|have) (a |an )?(verified |curated )?(list|database|data ?set)s? of\b/i,
+  /\bwould you like (to see|me to send|us to send) (you )?a (free |small )?sample\b/i,
+  // Investors and acquirers pitching the company rather than buying a project.
+  /\b(interested in|looking (at|to)) (backing|investing in|acquiring|buying) (?:[\w-]+ ){0,3}(companies|businesses|agencies|firms)\b/i,
 ];
 
 const JOB_PATTERNS: RegExp[] = [

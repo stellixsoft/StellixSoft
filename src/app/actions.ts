@@ -3,6 +3,7 @@
 import { sendEmail } from "@/src/lib/email";
 import { after } from "next/server";
 import { appendLeadToSheet } from "@/src/lib/lead-sheet";
+import { buildModernizationReport, parseAssessment } from "@/src/lib/tools/modernization";
 import { ENQUIRY_TYPES, type EnquiryType, screenEnquiry } from "@/src/lib/lead-screening";
 import {
   isLabTool,
@@ -422,4 +423,79 @@ function esc(str: string | null): string {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+export interface ReportEmailState {
+  success: boolean;
+  message: string;
+  /** Set when sending failed on our side, so the visitor can still download the report. */
+  unlock?: boolean;
+}
+
+/**
+ * Lead magnet: emails the .NET modernization report to the visitor and tells the team.
+ * The report is rebuilt on the server from validated option indexes, so the email to the
+ * visitor never carries free text typed into the form.
+ */
+export async function emailToolReport(
+  _prev: ReportEmailState,
+  formData: FormData,
+): Promise<ReportEmailState> {
+  if (readText(formData, "website")) return { success: true, message: "Thanks! Check your inbox." };
+  const email = readText(formData, "email");
+  const name = readText(formData, "name").slice(0, 120);
+  const company = readText(formData, "company").slice(0, 160);
+  if (!email || !EMAIL_REGEX.test(email) || email.length > 254) {
+    return { success: false, message: "Please enter a valid work email." };
+  }
+  const answers = parseAssessment(readText(formData, "answers"));
+  if (!answers) return { success: false, message: "Please run the assessment again, then request the report." };
+  const report = buildModernizationReport(answers);
+  try {
+    await sendEmail({
+      to: email,
+      subject: "Your .NET modernization planning report from Stellix Soft",
+      html: `
+        <p style="font-family:sans-serif;font-size:14px;color:#333">Here is the report from the .NET modernization assessment on stellixsoft.com.</p>
+        <pre style="font-family:ui-monospace,monospace;font-size:13px;white-space:pre-wrap;color:#222;background:#f5f7fb;padding:16px;border-radius:8px">${esc(report)}</pre>
+        <p style="font-family:sans-serif;font-size:14px;color:#333">Want a second opinion on the plan? <a href="https://stellixsoft.com/contact?tool=dotnet-modernization-assessment">Book a free roadmap review</a> with our team.</p>
+        <p style="font-family:sans-serif;font-size:12px;color:#999">You received this because you asked for this report on stellixsoft.com. We do not add you to a mailing list.</p>
+      `,
+    });
+  } catch (err) {
+    console.error("Report email error:", err);
+    return {
+      success: false,
+      unlock: true,
+      message: "We could not send the report right now. You can download it below instead.",
+    };
+  }
+  after(async () => {
+    try {
+      await sendEmail({
+        subject: `Lead magnet sign-up - .NET assessment report - ${name || email}`,
+        replyTo: email,
+        html: `
+          <h2>New lead magnet sign-up</h2>
+          <p style="font-family:sans-serif;font-size:14px;color:#333"><strong>${esc(name) || "(no name)"}</strong> ${company ? `at <strong>${esc(company)}</strong> ` : ""}(${esc(email)}) asked for the .NET modernization report.</p>
+          <pre style="font-family:ui-monospace,monospace;font-size:12px;white-space:pre-wrap">${esc(report)}</pre>
+        `,
+      });
+    } catch (e) {
+      console.warn("Lead magnet notification failed", e);
+    }
+    await appendLeadToSheet({
+      date: new Date().toISOString().slice(0, 16).replace("T", " "),
+      name,
+      company,
+      email,
+      source: "Lead magnet: .NET assessment report",
+      heardFrom: "",
+      need: ".NET modernization (assessment report)",
+      budget: "",
+      status: "new",
+      notes: report.split("\n").filter((l) => /^(Suggested approach|Change risk|Illustrative)/.test(l)).join(" | "),
+    });
+  });
+  return { success: true, message: "Sent! Check your inbox for the full report." };
 }

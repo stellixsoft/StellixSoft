@@ -194,3 +194,45 @@ export function assessModernization(input: Assessment) {
     budget: [weeks[0] * 2 * 40 * 75, weeks[1] * 4 * 40 * 125],
   };
 }
+
+const usd = (n: number) =>
+  new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  }).format(n);
+
+/** Plain-text planning report. Built only from validated answers, never from free text. */
+export function buildModernizationReport(input: Assessment): string {
+  const result = assessModernization(input);
+  return [
+    "Stellix Soft — .NET modernization planning report",
+    ...assessmentQuestions.map(
+      (q) => `${q.label}: ${q.options[input[q.key]]}`,
+    ),
+    `Change risk: ${result.risk}/100`,
+    `Migration readiness: ${result.readiness}/100`,
+    `Suggested approach: ${result.approach}`,
+    ...result.reasons,
+    ...result.phases.map((p, i) => `${i + 1}. ${p.title}: ${p.detail}`),
+    `Illustrative implementation duration: ${result.weeks.join("–")} weeks`,
+    `Illustrative staffing budget: ${result.budget.map(usd).join("–")}`,
+    "Budget model: 2–4 engineers, 40 hours/week, USD 75–125/hour. Not a quote. Excludes licenses, infrastructure, specialist audits, parallel running costs and unknown dependencies. Scores are transparent planning heuristics, not code analysis or a Microsoft assessment.",
+  ].join("\n");
+}
+
+/** Parses untrusted JSON answers; returns null unless every answer is a valid option index. */
+export function parseAssessment(raw: string): Assessment | null {
+  try {
+    const data = JSON.parse(raw) as Record<string, unknown>;
+    const out = {} as Assessment;
+    for (const q of assessmentQuestions) {
+      const v = data[q.key];
+      if (typeof v !== "number" || !Number.isInteger(v) || v < 0 || v >= q.options.length) return null;
+      out[q.key] = v;
+    }
+    return out;
+  } catch {
+    return null;
+  }
+}
