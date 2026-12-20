@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import {
   assessmentQuestions,
   assessModernization,
+  buildModernizationReport,
   defaultAssessment,
   type Assessment,
 } from "@/src/lib/tools/modernization";
@@ -21,23 +22,7 @@ export default function ModernizationAssessment() {
   const result = submitted ? assessModernization(submitted) : null;
   const dirty =
     submitted && JSON.stringify(answers) !== JSON.stringify(submitted);
-  const report =
-    result && submitted
-      ? [
-          "Stellix Soft — .NET modernization planning report",
-          ...assessmentQuestions.map(
-            (q) => `${q.label}: ${q.options[submitted[q.key]]}`,
-          ),
-          `Change risk: ${result.risk}/100`,
-          `Migration readiness: ${result.readiness}/100`,
-          `Suggested approach: ${result.approach}`,
-          ...result.reasons,
-          ...result.phases.map((p, i) => `${i + 1}. ${p.title}: ${p.detail}`),
-          `Illustrative implementation duration: ${result.weeks.join("–")} weeks`,
-          `Illustrative staffing budget: ${result.budget.map(money).join("–")}`,
-          "Budget model: 2–4 engineers, 40 hours/week, USD 75–125/hour. Not a quote. Excludes licenses, infrastructure, specialist audits, parallel running costs and unknown dependencies. Scores are transparent planning heuristics, not code analysis or a Microsoft assessment.",
-        ].join("\n")
-      : "";
+  const report = submitted ? buildModernizationReport(submitted) : "";
   return (
     <div className="lab-workspace">
       <form
@@ -190,6 +175,11 @@ export default function ModernizationAssessment() {
                   budgetUsd: result.budget,
                 }}
                 cta="Request a technical roadmap review"
+                gate={{
+                  magnet: "dotnet-assessment-report",
+                  answers: JSON.stringify(submitted),
+                  title: "Get the full report by email",
+                }}
               />
             )}
           </>
